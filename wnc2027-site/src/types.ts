@@ -1,0 +1,72 @@
+export type SessionKind = "plenary" | "workshop" | "competition" | "social" | "meal" | "logistics";
+
+export interface ConferenceDay {
+  /** 1-based day number, matches `Session.day` */
+  id: number;
+  /** ISO date (yyyy-mm-dd), Mongolia local date (UTC+8) */
+  date: string;
+  label: string;
+  theme: string;
+}
+
+export interface Session {
+  id: string;
+  day: number;
+  /** 24h "HH:MM", Mongolia local time (UTC+8) */
+  start: string;
+  end: string;
+  title: string;
+  kind: SessionKind;
+  /** Must match a `Room.id` in venue.ts so the floor plan can list it */
+  roomId: string;
+  description: string;
+  /** Facilitator ids from facilitators.ts */
+  facilitatorIds?: string[];
+}
+
+export type Track = "Leadership" | "Movement" | "Skills" | "Wellbeing";
+
+export interface Facilitator {
+  id: string;
+  name: string;
+  role: string;
+  track: Track;
+  topic: string;
+  bio: string;
+  instagram?: string;
+  /** Optional photo URL. Without one, an eye avatar that follows the cursor is shown. */
+  photo?: string;
+}
+
+export type CommitteeTeam = "Core" | "Programme" | "Experience" | "Partnerships" | "Communications";
+
+export interface CommitteeMember {
+  id: string;
+  name: string;
+  role: string;
+  team: CommitteeTeam;
+  blurb: string;
+  instagram?: string;
+  photo?: string;
+}
+
+export interface Room {
+  id: string;
+  name: string;
+  kind: "hall" | "breakout" | "service";
+  capacity?: number;
+  note: string;
+}
+
+export interface FaqItem {
+  id: string;
+  category: "Before you come" | "At the venue" | "Money & registration";
+  q: string;
+  a: string;
+}
+
+export interface PackingItem {
+  id: string;
+  label: string;
+  hint?: string;
+}
