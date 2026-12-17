@@ -2234,3 +2234,216 @@ html.cursor-down .cursor-ring {
     animation: none;
   }
 }
+
+/* ───────── Card carousel (components/Carousel): centre card on top, the rest tucked behind ───────── */
+.carousel {
+  --w: min(310px, 74vw);
+  --step: calc(var(--w) * 0.58);
+  --shade: var(--paper);
+  position: relative;
+  /* bleed to the screen edges so side cards slide in from off-screen, without a scrollbar */
+  margin-inline: calc(50% - 50vw);
+  overflow-x: clip;
+  padding: 18px 0 8px;
+  outline: none;
+}
+.carousel--blue {
+  --shade: var(--blue);
+}
+.carousel-stage {
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  perspective: 1400px;
+}
+.carousel.is-dragging .carousel-stage {
+  cursor: grabbing;
+}
+.carousel-track {
+  display: grid;
+  justify-content: center;
+  padding-bottom: 14px;
+}
+.carousel-card {
+  grid-area: 1 / 1;
+  width: var(--w);
+  position: relative;
+  transform:
+    translateX(calc(var(--off) * var(--step) + var(--drag, 0px)))
+    translateZ(calc(var(--abs) * -60px))
+    rotateY(calc(var(--off) * -9deg))
+    scale(calc(1 - var(--abs) * 0.12));
+  transition:
+    transform 0.65s var(--ease),
+    opacity 0.45s var(--ease),
+    visibility 0.45s;
+}
+.carousel.is-dragging .carousel-card {
+  transition: none;
+}
+.carousel-card:not(.is-active) {
+  cursor: pointer;
+}
+.carousel-card.is-far {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.carousel-card > .person {
+  animation: none;
+  height: 100%;
+}
+/* Side cards fade back toward the section colour */
+.carousel-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  background: var(--shade);
+  opacity: calc(min(var(--abs), 2) * 0.3);
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease);
+}
+.carousel-card.is-active > .person {
+  box-shadow: 8px 8px 0 var(--blue);
+}
+.carousel--blue .carousel-card.is-active > .person {
+  box-shadow: 8px 8px 0 var(--ink);
+}
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 18px;
+}
+.carousel-arrow {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  transition: background 0.2s, color 0.2s, transform 0.2s var(--ease);
+}
+.carousel-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+.carousel-arrow:hover {
+  background: var(--blue);
+  color: #fff;
+}
+.carousel-arrow:active {
+  transform: scale(0.92);
+}
+.carousel--blue .carousel-arrow {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+.carousel--blue .carousel-arrow:hover {
+  background: #fff;
+  color: var(--blue);
+}
+.carousel-dots {
+  display: flex;
+  gap: 8px;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  transition: width 0.35s var(--ease), background 0.2s;
+}
+.carousel-dot.is-on {
+  width: 28px;
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.carousel--blue .carousel-dot {
+  border-color: #fff;
+}
+.carousel--blue .carousel-dot.is-on {
+  background: #fff;
+}
+.carousel-note {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+.carousel-note p {
+  max-width: 46ch;
+  opacity: 0.85;
+}
+
+/* Mystery card: a person card that is not announced yet */
+.mystery-visual {
+  background:
+    radial-gradient(circle at center, rgba(0, 0, 208, 0.12) 1.5px, transparent 2px) 0 0 / 22px 22px,
+    var(--tint);
+}
+.mystery-q {
+  font-weight: 900;
+  font-size: 7.5rem;
+  line-height: 1;
+  color: var(--blue);
+  letter-spacing: -0.05em;
+  animation: mystery-bob 2.8s ease-in-out infinite alternate;
+}
+.mystery-q--sm {
+  position: absolute;
+  font-size: 2.2rem;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--blue);
+}
+.mystery-q--a {
+  left: 18%;
+  top: 14%;
+  rotate: -16deg;
+  animation-duration: 3.4s;
+}
+.mystery-q--b {
+  right: 16%;
+  bottom: 16%;
+  rotate: 14deg;
+  animation-duration: 2.4s;
+  animation-direction: alternate-reverse;
+}
+.person--mystery .person-body h3 {
+  letter-spacing: 0.12em;
+}
+.person--mystery .person-topic {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+@keyframes mystery-bob {
+  to {
+    transform: translateY(-8px);
+  }
+}
+.footer-fine a {
+  color: inherit;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-card,
+  .carousel-card::after {
+    transition: none;
+  }
+  .mystery-q {
+    animation: none;
+  }
+}

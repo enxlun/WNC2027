@@ -10,9 +10,9 @@ export const EVENT = {
   tagline: "Eyes open. Mongolia's young leaders, one winter, one room.",
 
   /** Mongolia (Ulaanbaatar) is UTC+8 all year. Drives the countdown. */
-  startISO: "2027-01-13T09:00:00+08:00",
+  startISO: "2027-01-14T09:00:00+08:00",
   endISO: "2027-01-17T18:00:00+08:00",
-  dateLabel: "13 – 17 January 2027",
+  dateLabel: "14 – 17 January 2027",
   expectedDelegates: 300,
 
   instagram: "wnc2027",

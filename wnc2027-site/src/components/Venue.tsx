@@ -68,7 +68,7 @@ export function Venue({ roomId, onRoomChange }: { roomId: string; onRoomChange: 
           lead={
             soon
               ? `WNC 2027 takes place in ${VENUE.area}. The exact venue will be announced soon, here is how you will get there.`
-              : "Explore the floor plan. Pick a room to see what is happening in it across the five days."
+              : "Explore the floor plan. Pick a room to see what is happening in it across the four days."
           }
         />
 

@@ -4,6 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "description": "AIESEC in Mongolia — Winter National Conference 2027",
+  "author": "Enkhluun (https://github.com/enxlun)",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

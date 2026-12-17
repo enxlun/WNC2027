@@ -46,7 +46,7 @@ export function Hero({ intro }: { intro: boolean }) {
         </p>
         <p className="hero-tagline">{EVENT.tagline}</p>
         <p className="hero-rotate">
-          Five days to <RotatingWords words={ROTATE} />
+          Four days to <RotatingWords words={ROTATE} />
         </p>
 
         <div className="hero-chips">

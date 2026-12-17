@@ -45,3 +45,8 @@ src/
   styles/       global.css
   types.ts      shared interfaces
 ```
+
+## Copyright
+
+© 2026 Enkhluun ([@enxlun](https://github.com/enxlun)). All rights reserved. See [LICENSE](../LICENSE).
+The WNC 2027 name and logo and the AIESEC name and marks belong to AIESEC in Mongolia / AIESEC International.

@@ -37,7 +37,13 @@ export function Footer() {
             </a>
           </div>
         </div>
-        <p className="footer-fine">© 2027 {EVENT.org}. WNC 2027 is a conference of {EVENT.org}.</p>
+        <p className="footer-fine">
+          © {new Date().getFullYear()} Enkhluun (
+          <a href="https://github.com/enxlun" target="_blank" rel="noreferrer">
+            @enxlun
+          </a>
+          ). All rights reserved. WNC 2027 is a conference of {EVENT.org}.
+        </p>
       </div>
     </footer>
   );

@@ -1,8 +1,9 @@
-import { useMemo, useState, type CSSProperties, type PointerEvent } from "react";
+import { useMemo, useState, type PointerEvent } from "react";
 import { COMMITTEE, TEAMS } from "../data/committee";
 import { EVENT } from "../data/event";
 import type { CommitteeMember, CommitteeTeam } from "../types";
-import { ComingSoon } from "./ComingSoon";
+import { Carousel, MysteryCard } from "./Carousel";
+import { Roll } from "./Roll";
 import { EyeAvatar } from "./Logo";
 import { Reveal, SectionHead } from "./Reveal";
 
@@ -16,6 +17,8 @@ function untilt(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--rx", "0deg");
   e.currentTarget.style.setProperty("--ry", "0deg");
 }
+
+const SOON_COUNT = 7;
 
 export function Committee() {
   if (EVENT.comingSoon.committee) {
@@ -33,11 +36,19 @@ export function Committee() {
             }
             lead={`Members of ${EVENT.org} are putting WNC 2027 together. The full conference committee will be introduced soon.`}
           />
-          <ComingSoon
-            tone="blue"
-            title="The CC team is coming soon."
-            body={`Got a question before then? Message @${EVENT.instagram} and the right person will get back to you.`}
-          />
+          <Reveal delay={60}>
+            <Carousel label="Conference committee, coming soon" tone="blue">
+              {Array.from({ length: SOON_COUNT }, (_, i) => (
+                <MysteryCard key={i} index={i + 1} label="CC member" />
+              ))}
+            </Carousel>
+          </Reveal>
+          <Reveal className="carousel-note carousel-note--blue" delay={80}>
+            <p>Got a question before then? Message @{EVENT.instagram} and the right person will get back to you.</p>
+            <a className="btn btn-light" href={EVENT.instagramUrl} target="_blank" rel="noreferrer">
+              <Roll>Follow @{EVENT.instagram}</Roll>
+            </a>
+          </Reveal>
         </div>
       </section>
     );
@@ -47,13 +58,7 @@ export function Committee() {
 
 function CommitteeList() {
   const [team, setTeam] = useState<CommitteeTeam | "All">("All");
-  const groups = useMemo(
-    () =>
-      TEAMS.filter((t) => team === "All" || t === team)
-        .map((t) => ({ team: t, members: COMMITTEE.filter((m) => m.team === t) }))
-        .filter((g) => g.members.length > 0),
-    [team],
-  );
+  const members = useMemo(() => COMMITTEE.filter((m) => team === "All" || m.team === team), [team]);
 
   return (
     <section id="committee" className="section section--blue">
@@ -84,31 +89,24 @@ function CommitteeList() {
           ))}
         </Reveal>
 
-        <div className="teams">
-          {groups.map((g) => (
-            <div key={g.team} className="team">
-              <h3 className="team-name">
-                {g.team}
-                <span>{g.members.length}</span>
-              </h3>
-              <ul className="card-grid cc-grid">
-                {g.members.map((m, i) => (
-                  <Member key={m.id} m={m} delay={i * 60} />
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <Reveal delay={60}>
+          <Carousel key={team} label="Conference committee" tone="blue">
+            {members.map((m) => (
+              <Member key={m.id} m={m} />
+            ))}
+          </Carousel>
+        </Reveal>
       </div>
     </section>
   );
 }
 
-function Member({ m, delay }: { m: CommitteeMember; delay: number }) {
+function Member({ m }: { m: CommitteeMember }) {
   return (
-    <li className="person person--cc" style={{ "--delay": `${delay}ms` } as CSSProperties} onPointerMove={tilt} onPointerLeave={untilt}>
+    <article className="person person--cc" onPointerMove={tilt} onPointerLeave={untilt}>
       <div className="person-visual">
         {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : <EyeAvatar label={`${m.name} avatar`} />}
+        <span className="person-track">{m.team}</span>
       </div>
       <div className="person-body">
         <h3>{m.name}</h3>
@@ -120,6 +118,6 @@ function Member({ m, delay }: { m: CommitteeMember; delay: number }) {
           </a>
         )}
       </div>
-    </li>
+    </article>
   );
 }

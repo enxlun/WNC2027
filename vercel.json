@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "installCommand": "npm ci --prefix wnc2027-site",
+  "buildCommand": "npm run build --prefix wnc2027-site",
+  "outputDirectory": "wnc2027-site/dist"
+}

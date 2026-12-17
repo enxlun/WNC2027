@@ -33,14 +33,14 @@ export function About() {
           eyebrow="About WNC 2027"
           title={
             <>
-              Five days.
+              Four days.
               <br />
               One national
               <br />
               conference.
             </>
           }
-          lead={`${EVENT.fullName} is the national gathering of ${EVENT.org}: five winter days in ${EVENT.place} for members, alumni and guests to learn together, meet each other and decide what comes next.`}
+          lead={`${EVENT.fullName} is the national gathering of ${EVENT.org}: four winter days in ${EVENT.place} for members, alumni and guests to learn together, meet each other and decide what comes next.`}
         />
 
         <Reveal className="stats" delay={80}>

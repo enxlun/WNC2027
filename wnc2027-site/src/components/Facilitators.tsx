@@ -3,7 +3,8 @@ import { SESSIONS } from "../data/agenda";
 import { EVENT } from "../data/event";
 import { FACILITATORS, TRACKS } from "../data/facilitators";
 import type { Facilitator, Track } from "../types";
-import { ComingSoon } from "./ComingSoon";
+import { Carousel, MysteryCard } from "./Carousel";
+import { Roll } from "./Roll";
 import { EyeAvatar } from "./Logo";
 import { Reveal, SectionHead } from "./Reveal";
 
@@ -17,6 +18,8 @@ function untilt(e: PointerEvent<HTMLElement>) {
   e.currentTarget.style.setProperty("--rx", "0deg");
   e.currentTarget.style.setProperty("--ry", "0deg");
 }
+
+const SOON_COUNT = 7;
 
 export function Facilitators(props: { focusId: string | null; nonce: number }) {
   if (EVENT.comingSoon.facilitators) {
@@ -34,10 +37,21 @@ export function Facilitators(props: { focusId: string | null; nonce: number }) {
             }
             lead="The people leading plenaries, workshops and the case competition are being confirmed now."
           />
-          <ComingSoon
-            title="Facis are coming soon."
-            body={`Names, topics and sessions will be announced here and on @${EVENT.instagram}. Turn on post notifications so you do not miss the reveal.`}
-          />
+          <Reveal delay={60}>
+            <Carousel label="Facilitators, coming soon">
+              {Array.from({ length: SOON_COUNT }, (_, i) => (
+                <MysteryCard key={i} index={i + 1} label="Facilitator" />
+              ))}
+            </Carousel>
+          </Reveal>
+          <Reveal className="carousel-note" delay={80}>
+            <p>
+              Names, topics and sessions drop on @{EVENT.instagram}. Turn on post notifications so you do not miss the reveal.
+            </p>
+            <a className="btn btn-solid" href={EVENT.instagramUrl} target="_blank" rel="noreferrer">
+              <Roll>Follow @{EVENT.instagram}</Roll>
+            </a>
+          </Reveal>
         </div>
       </section>
     );
@@ -50,16 +64,17 @@ function FacilitatorsList({ focusId, nonce }: { focusId: string | null; nonce: n
   const [openId, setOpenId] = useState<string | null>(null);
   const list = useMemo(() => FACILITATORS.filter((f) => track === "All" || f.track === track), [track]);
 
-  // Arrive from the agenda: clear filters, open and scroll to the card.
+  // Arrive from the agenda: clear filters, bring the card to the middle and open it.
   useEffect(() => {
     if (!focusId) return;
     setTrack("All");
     setOpenId(focusId);
     const t = window.setTimeout(() => {
-      document.getElementById(`faci-${focusId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      document.getElementById("facilitators")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }, 60);
     return () => window.clearTimeout(t);
   }, [focusId, nonce]);
+  const focusIndex = focusId ? list.findIndex((f) => f.id === focusId) : -1;
 
   return (
     <section id="facilitators" className="section">
@@ -73,7 +88,7 @@ function FacilitatorsList({ focusId, nonce }: { focusId: string | null; nonce: n
               facis.
             </>
           }
-          lead="The people leading plenaries, workshops and the case competition. Filter by track and open a card to read more."
+          lead="The people leading plenaries, workshops and the case competition. Filter by track, slide through and open a card to read more."
         />
 
         <Reveal className="chips chips--center" delay={40}>
@@ -90,20 +105,22 @@ function FacilitatorsList({ focusId, nonce }: { focusId: string | null; nonce: n
           ))}
         </Reveal>
 
-        <ul className="card-grid faci-grid">
-          {list.map((f, i) => (
-            <FaciCard
-              key={f.id}
-              f={f}
-              index={FACILITATORS.indexOf(f) + 1}
-              delay={i * 50}
-              isOpen={openId === f.id}
-              highlight={focusId === f.id}
-              nonce={nonce}
-              onToggle={() => setOpenId(openId === f.id ? null : f.id)}
-            />
-          ))}
-        </ul>
+        <Reveal delay={60}>
+          <Carousel key={track} label="Facilitators" focusIndex={focusIndex} focusNonce={nonce} autoplay={openId ? 0 : 4200}>
+            {list.map((f) => (
+              <FaciCard
+                key={f.id}
+                f={f}
+                index={FACILITATORS.indexOf(f) + 1}
+                delay={0}
+                isOpen={openId === f.id}
+                highlight={focusId === f.id}
+                nonce={nonce}
+                onToggle={() => setOpenId(openId === f.id ? null : f.id)}
+              />
+            ))}
+          </Carousel>
+        </Reveal>
       </div>
     </section>
   );
@@ -126,7 +143,7 @@ function FaciCard({
   nonce: number;
   onToggle: () => void;
 }) {
-  const ref = useRef<HTMLLIElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const sessions = SESSIONS.filter((s) => s.facilitatorIds?.includes(f.id));
 
   useEffect(() => {
@@ -137,7 +154,7 @@ function FaciCard({
   }, [highlight, nonce]);
 
   return (
-    <li
+    <article
       ref={ref}
       id={`faci-${f.id}`}
       className={`person track-${f.track.toLowerCase()} ${isOpen ? "is-open" : ""}`}
@@ -180,6 +197,6 @@ function FaciCard({
           )}
         </div>
       </div>
-    </li>
+    </article>
   );
 }
