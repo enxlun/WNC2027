@@ -4,3 +4,6 @@ dist
 .DS_Store
 *.local
 .env*
+
+# Claude screenshots
+Claude outputs/
