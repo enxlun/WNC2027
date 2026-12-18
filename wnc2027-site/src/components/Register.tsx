@@ -1,4 +1,4 @@
-import { useEffect, useState, type PointerEvent } from "react";
+import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
 import { EVENT, OPEN_TIER, formatAmount, formatPrice } from "../data/event";
 import { useCountUp } from "../hooks/useCountUp";
 import { useInView } from "../hooks/useInView";
@@ -9,6 +9,10 @@ import { Roll } from "./Roll";
 const SOON = EVENT.comingSoon.registration;
 const FORM = EVENT.registerUrl as string;
 const EARLY = OPEN_TIER ? formatPrice(OPEN_TIER.price) : null;
+const SPOTS: number = EVENT.earlyBirdSpots.total;
+const TAKEN = Math.min(SPOTS, Math.max(0, EVENT.earlyBirdSpots.taken as number));
+const LEFT = SPOTS - TAKEN;
+const SOLD_OUT = LEFT === 0;
 
 const STEPS = [
   SOON
@@ -87,7 +91,7 @@ export function Ticket({ delay = 250 }: { delay?: number }) {
           <div className="tkt-top">
             <span className="tkt-pill">
               <span className="soon-dot" aria-hidden="true" />
-              {OPEN_TIER.label} · on sale now
+              {OPEN_TIER.label} · {SOLD_OUT ? "sold out" : "on sale now"}
             </span>
             <span className="tkt-type">Delegate pass</span>
           </div>
@@ -103,9 +107,33 @@ export function Ticket({ delay = 250 }: { delay?: number }) {
               <span className="tkt-cur">₮</span>
             </span>
           </p>
-          <p className="tkt-per">
-            per delegate · early bird ends <strong>{EVENT.earlyBirdEnds}</strong>
-          </p>
+          <p className="tkt-per">per delegate · the best price WNC 2027 will have</p>
+
+          <div className={`tkt-stock ${LEFT > 0 && LEFT <= 2 ? "is-low" : ""}`}>
+            <div className="tkt-stock-head">
+              <span>Early bird spots</span>
+              <strong>{SOLD_OUT ? "Sold out" : `${LEFT} of ${SPOTS} left`}</strong>
+            </div>
+            <div
+              className="tkt-stock-bar"
+              role="meter"
+              aria-label="Early bird spots taken"
+              aria-valuemin={0}
+              aria-valuemax={SPOTS}
+              aria-valuenow={TAKEN}
+              aria-valuetext={`${TAKEN} of ${SPOTS} taken, ${LEFT} left`}
+              style={{ "--n": SPOTS } as CSSProperties}
+            >
+              {Array.from({ length: SPOTS }, (_, i) => (
+                <span key={i} className={i < TAKEN ? "is-taken" : ""} style={{ "--i": i } as CSSProperties} />
+              ))}
+            </div>
+            <p className="tkt-stock-note">
+              {SOLD_OUT
+                ? "All early bird spots are taken. Regular price coming soon."
+                : <>Ends <strong>{EVENT.earlyBirdEnds}</strong> or when all {SPOTS} spots are taken, whichever comes first.</>}
+            </p>
+          </div>
 
           <dl className="tkt-meta">
             <div>
@@ -170,7 +198,7 @@ export function TierTrack() {
             ) : (
               <strong className="track-price">{formatPrice(t.price)}</strong>
             )}
-            <span className="track-note">{t.open ? `Until ${EVENT.earlyBirdEnds}` : t.price === null ? "Revealed later" : "Closed"}</span>
+            <span className="track-note">{t.open ? (SOLD_OUT ? "Sold out" : `${LEFT} of ${SPOTS} spots left`) : t.price === null ? "Revealed later" : "Closed"}</span>
           </li>
         );
       })}
@@ -206,8 +234,8 @@ export function Register() {
             </div>
             <dl className="register-facts">
               <div>
-                <dt>{SOON ? "Opens" : "Deadline"}</dt>
-                <dd>{SOON ? "Coming soon" : EVENT.registrationDeadline}</dd>
+                <dt>{SOON ? "Opens" : ticket ? "Early bird ends" : "Deadline"}</dt>
+                <dd>{SOON ? "Coming soon" : ticket ? EVENT.earlyBirdEnds : EVENT.registrationDeadline}</dd>
               </div>
               {!ticket && (
                 <div>

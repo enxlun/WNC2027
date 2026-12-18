@@ -25,6 +25,11 @@ export const EVENT = {
   registrationDeadline: "TBA",
   /** Last day of the early bird price. Shown on the ticket, the price track and in the FAQ. */
   earlyBirdEnds: "23 December",
+  /**
+   * Early bird spots. Raise `taken` by one each time a delegate pays the early bird fee;
+   * the bar on the ticket fills up, and at taken = total it shows "Sold out".
+   */
+  earlyBirdSpots: { total: 6, taken: 0 },
 
   /**
    * Delegate fee tiers, in order. `price: null` keeps a tier's price hidden ("revealed later").

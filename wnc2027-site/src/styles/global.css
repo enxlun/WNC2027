@@ -2611,6 +2611,60 @@ html.cursor-down .cursor-ring {
   font-weight: 600;
   opacity: 0.85;
 }
+.tkt-stock {
+  max-width: 440px;
+  margin-top: 20px;
+}
+.tkt-stock-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.tkt-stock-head span {
+  opacity: 0.7;
+}
+.tkt-stock-head strong {
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+}
+.tkt-stock-bar {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+.tkt-stock-bar span {
+  height: 14px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.1);
+  transition:
+    transform 0.55s var(--ease) calc(var(--i) * 80ms),
+    opacity 0.55s calc(var(--i) * 80ms);
+}
+.tkt-stock-bar span.is-taken {
+  background: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+}
+.tkt-wrap:not(.is-live) .tkt-stock-bar span {
+  opacity: 0;
+  transform: scaleY(0.2);
+}
+.tkt-stock.is-low .tkt-stock-bar span:not(.is-taken) {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+.tkt-stock-note {
+  margin-top: 9px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
 .tkt-meta {
   display: flex;
   flex-wrap: wrap;
