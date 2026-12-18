@@ -1,7 +1,7 @@
 import type { FaqItem } from "../types";
-import { OPEN_TIER, formatPrice } from "./event";
+import { EVENT, OPEN_TIER, formatPrice } from "./event";
 
-const EARLY = OPEN_TIER ? formatPrice(OPEN_TIER.price) : "to be announced";
+const EARLY = OPEN_TIER ? `${formatPrice(OPEN_TIER.price)}, until ${EVENT.earlyBirdEnds}` : "to be announced";
 
 /** Sample FAQ. Fill in real answers once policies and fees are confirmed. */
 export const FAQ: FaqItem[] = [

@@ -23,6 +23,8 @@ export const EVENT = {
    */
   registerUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc3IhE0tiozMgyhF5ycojjseOTa4TJPGX_1UQcmk6lGF2-ILw/viewform",
   registrationDeadline: "TBA",
+  /** Last day of the early bird price. Shown on the ticket, the price track and in the FAQ. */
+  earlyBirdEnds: "23 December",
 
   /**
    * Delegate fee tiers, in order. `price: null` keeps a tier's price hidden ("revealed later").

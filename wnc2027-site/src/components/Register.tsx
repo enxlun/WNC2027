@@ -18,7 +18,7 @@ const STEPS = [
     n: "2",
     title: "Confirm",
     body: EARLY
-      ? `Pay the delegate fee and keep your confirmation. Register early to get the early bird price of ${EARLY}.`
+      ? `Pay the delegate fee and keep your confirmation. Register by ${EVENT.earlyBirdEnds} to get the early bird price of ${EARLY}.`
       : "Pay the delegate fee once it is announced and keep your confirmation.",
   },
   { n: "3", title: "Get ready", body: "Pack for winter, star your sessions and meet us in Mongolia." },
@@ -103,7 +103,9 @@ export function Ticket({ delay = 250 }: { delay?: number }) {
               <span className="tkt-cur">₮</span>
             </span>
           </p>
-          <p className="tkt-per">per delegate · the best price WNC 2027 will have</p>
+          <p className="tkt-per">
+            per delegate · early bird ends <strong>{EVENT.earlyBirdEnds}</strong>
+          </p>
 
           <dl className="tkt-meta">
             <div>
@@ -168,7 +170,7 @@ export function TierTrack() {
             ) : (
               <strong className="track-price">{formatPrice(t.price)}</strong>
             )}
-            <span className="track-note">{t.open ? "On sale now" : t.price === null ? "Revealed later" : "Closed"}</span>
+            <span className="track-note">{t.open ? `Until ${EVENT.earlyBirdEnds}` : t.price === null ? "Revealed later" : "Closed"}</span>
           </li>
         );
       })}
