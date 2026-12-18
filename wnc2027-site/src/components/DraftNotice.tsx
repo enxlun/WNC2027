@@ -4,7 +4,7 @@ import { EVENT } from "../data/event";
 /** Shown while EVENT.draft is true so nobody mistakes sample copy for confirmed details. */
 export function DraftNotice() {
   const [hidden, setHidden] = useState(false);
-  if (!EVENT.draft || hidden) return null;
+  if (!EVENT.draft || EVENT.comingSoon.agenda || hidden) return null;
   return (
     <div className="draft-notice" role="note">
       <span>

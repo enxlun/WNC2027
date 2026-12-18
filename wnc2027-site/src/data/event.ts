@@ -17,22 +17,36 @@ export const EVENT = {
 
   instagram: "wnc2027",
   instagramUrl: "https://www.instagram.com/wnc2027/",
-  /** Point this at the real registration form once it opens (Google Form, Typeform, AIESEC platform…) */
-  registerUrl: "#register",
+  /**
+   * Google Form link for registration. Paste it between the quotes, e.g. "https://forms.gle/xxxx".
+   * While it is empty, every Register button (main site and /invite) shows "Form opens soon" instead of a dead link.
+   */
+  registerUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc3IhE0tiozMgyhF5ycojjseOTa4TJPGX_1UQcmk6lGF2-ILw/viewform",
   registrationDeadline: "TBA",
+
+  /**
+   * Delegate fee tiers, in order. `price: null` keeps a tier's price hidden ("revealed later").
+   * `open: true` marks the tier that is on sale now.
+   */
+  pricing: [
+    { id: "early", label: "Early bird", price: 379999, open: true },
+    { id: "regular", label: "Regular", price: null, open: false },
+    { id: "late", label: "Late bird", price: null, open: false },
+  ],
 
   /**
    * Sections that are not announced yet. Each one shows a "coming soon" panel instead of its content.
    * Flip a flag to false once the details are confirmed in the matching file in src/data.
    */
   comingSoon: {
+    agenda: true,
     facilitators: true,
     committee: true,
     venue: true,
-    registration: true,
+    registration: false,
   },
 
-  /** Shows a slim "draft agenda" bar. Set to false once the agenda is confirmed. */
+  /** Shows a slim "draft agenda" bar (only while the agenda itself is shown). Set to false once the agenda is confirmed. */
   draft: true,
 } as const;
 
@@ -44,3 +58,17 @@ export const NAV_LINKS = [
   { id: "committee", label: "CC" },
   { id: "faq", label: "FAQ" },
 ] as const;
+
+/** 379999 → "379'999" (the apostrophe grouping used on the WNC posters) */
+export function formatAmount(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+}
+
+/** 379999 → "379'999₮" */
+export function formatPrice(n: number): string {
+  return `${formatAmount(n)}₮`;
+}
+
+/** The tier on sale now (the early bird), if any */
+type Tier = (typeof EVENT.pricing)[number];
+export const OPEN_TIER = EVENT.pricing.find((t): t is Extract<Tier, { price: number }> => t.open && t.price !== null);

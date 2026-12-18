@@ -6,6 +6,7 @@ import { ROOMS } from "../data/venue";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { formatDuration, minutesBetween, sessionWindow } from "../lib/time";
 import type { Session, SessionKind } from "../types";
+import { ComingSoon } from "./ComingSoon";
 import { Reveal, SectionHead } from "./Reveal";
 
 const KINDS = Object.keys(KIND_META) as SessionKind[];
@@ -17,7 +18,50 @@ interface AgendaProps {
   onFaci: (faciId: string) => void;
 }
 
-export function Agenda({ onRoom, onFaci }: AgendaProps) {
+export function Agenda(props: AgendaProps) {
+  return EVENT.comingSoon.agenda ? <AgendaSoon /> : <AgendaFull {...props} />;
+}
+
+/** Shown while EVENT.comingSoon.agenda is true: the four dates, and a "coming soon" card. */
+function AgendaSoon() {
+  return (
+    <section id="agenda" className="section">
+      <div className="container">
+        <SectionHead
+          eyebrow="Agenda · Coming soon"
+          title={
+            <>
+              The plan,
+              <br />
+              day by day.
+            </>
+          }
+          lead={`Four days, ${EVENT.dateLabel}. The full programme is being finalised and will be released here soon.`}
+        />
+        <div className="agenda-soon">
+          <Reveal className="agenda-soon-days">
+            <p className="eyebrow eyebrow--blue">Save the dates</p>
+            <ol>
+              {DAYS.map((d) => (
+                <li key={d.id}>
+                  <span className="agenda-soon-n">Day {d.id}</span>
+                  <strong>{d.label}</strong>
+                  <span className="agenda-soon-tba">Sessions TBA</span>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+          <ComingSoon
+            title="Agenda coming soon."
+            body={`Sessions, times and rooms will be released here and on @${EVENT.instagram} once the programme is confirmed.`}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function AgendaFull({ onRoom, onFaci }: AgendaProps) {
   const [day, setDay] = useState<number>(1);
   const [kinds, setKinds] = useState<SessionKind[]>([]);
   const [onlyMine, setOnlyMine] = useState(false);

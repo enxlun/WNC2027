@@ -1,0 +1,550 @@
+/* ───────── /invite · the e-mail invitation ───────── */
+.invite-locked,
+.invite-locked body {
+  overflow: hidden;
+}
+html:has(.invite-body),
+.invite-body {
+  background: var(--blue-deep) radial-gradient(120% 80% at 50% 0%, #2a2aff 0%, var(--blue) 45%, var(--blue-deep) 100%) top / 100% 100svh no-repeat;
+  color: #fff;
+  min-height: 100svh;
+}
+.invite {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+/* Snow */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.snow span {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall {
+  to {
+    transform: translate(var(--drift, 0), 110svh);
+  }
+}
+
+/* Top bar with the logo (→ main site) */
+.inv-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  padding: 18px 20px;
+  pointer-events: none;
+}
+.inv-logo {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  color: #fff;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  transition: background 0.25s, color 0.25s, transform 0.3s var(--ease);
+}
+.inv-logo:hover {
+  background: #fff;
+  color: var(--blue);
+  transform: translateY(-2px);
+}
+.inv-logo .wmark {
+  width: 38px;
+  height: auto;
+  --logo: currentColor;
+}
+.inv-logo-text span {
+  font-weight: 500;
+  margin-left: 4px;
+  opacity: 0.85;
+}
+
+/* ───── Stage with the envelope ───── */
+.inv-stage {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: clamp(22px, 4vh, 40px);
+  padding: 90px 20px 40px;
+  text-align: center;
+}
+.inv-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  animation: rise 0.7s 0.2s var(--ease) both;
+}
+.inv-hint {
+  font-size: 0.85rem;
+  font-weight: 700;
+  opacity: 0.8;
+  animation: rise 0.7s 0.6s var(--ease) both, hint-pulse 2.4s 1.4s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+.is-opening .inv-hint,
+.is-out .inv-hint,
+.is-opening .inv-kicker,
+.is-out .inv-kicker {
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: none;
+}
+
+.env-wrap {
+  animation: env-in 0.9s 0.1s var(--ease) both, env-float 4.5s 1s ease-in-out infinite;
+}
+.is-opening .env-wrap,
+.is-out .env-wrap {
+  animation: none;
+}
+@keyframes env-in {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(-4deg) scale(0.92);
+  }
+}
+@keyframes env-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+.env {
+  --paper: #f6f6ff;
+  --fold: #e7e6ff;
+  --inside: #c9c8ff;
+  position: relative;
+  display: block;
+  width: min(540px, 86vw);
+  aspect-ratio: 1.55;
+  padding: 0;
+  border: 0;
+  background: none;
+  perspective: 1400px;
+  cursor: pointer;
+  transition: transform 0.6s var(--ease), opacity 0.5s;
+  -webkit-tap-highlight-color: transparent;
+}
+.env:disabled {
+  cursor: default;
+}
+.env:hover:not(:disabled) {
+  transform: scale(1.02);
+}
+.env > span {
+  position: absolute;
+}
+.env-back {
+  inset: 0;
+  z-index: 0;
+  background: var(--inside);
+  border-radius: 10px;
+  box-shadow: 0 40px 60px -30px rgba(0, 0, 40, 0.65);
+}
+.env-letter {
+  left: 6%;
+  right: 6%;
+  top: 5%;
+  height: 90%;
+  z-index: 2;
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 7%;
+  gap: 4px;
+  color: var(--blue);
+  box-shadow: 0 -2px 10px rgba(0, 0, 60, 0.12);
+  transition: transform 1s var(--ease) 0.95s, opacity 0.5s;
+}
+.env-letter-k {
+  font-size: clamp(0.55rem, 1.6vw, 0.72rem);
+  font-weight: 800;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.env-letter-t {
+  font-size: clamp(1.1rem, 4.4vw, 1.9rem);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.env-letter-lines {
+  position: relative !important;
+  width: 62%;
+  height: 34%;
+  margin-top: 8%;
+  background: repeating-linear-gradient(to bottom, var(--tint) 0 7px, transparent 7px 18px);
+  border-radius: 4px;
+}
+.env-front {
+  inset: 0;
+  z-index: 3;
+  border-radius: 10px;
+  clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(to top right, var(--fold) 49.6%, transparent 50%) left bottom / 50.2% 100% no-repeat,
+    linear-gradient(to top left, var(--fold) 49.6%, transparent 50%) right bottom / 50.2% 100% no-repeat,
+    var(--paper);
+  text-align: left;
+}
+.env-addr {
+  position: absolute;
+  left: 7%;
+  bottom: 10%;
+  color: var(--ink);
+  font-size: clamp(0.62rem, 1.9vw, 0.86rem);
+  font-weight: 700;
+  line-height: 1.5;
+}
+.env-addr span {
+  display: inline-block;
+  min-width: 3.6em;
+  font-size: 0.78em;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.env-stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 9%;
+  width: 17%;
+  aspect-ratio: 0.82;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 4px;
+  outline: 2px dashed rgba(255, 255, 255, 0.75);
+  outline-offset: -6px;
+  transform: rotate(4deg);
+  font-size: clamp(0.4rem, 1.2vw, 0.56rem);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.env-stamp .eye-avatar {
+  width: 62%;
+  --pupil: var(--ink);
+}
+.env-stamp .eye-avatar .eye-white {
+  stroke: #fff;
+}
+.env-flap {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56%;
+  z-index: 4;
+  transform-origin: 50% 0;
+  background: linear-gradient(to bottom, #eeeeff, var(--fold));
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-radius: 10px 10px 0 0;
+  transition: transform 0.75s var(--ease) 0.3s, z-index 0s linear 0.65s, filter 0.75s 0.3s;
+}
+.env-seal {
+  left: 50%;
+  top: 56%;
+  z-index: 5;
+  width: 19%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #3b3bff, var(--blue) 55%, var(--blue-deep));
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 60, 0.55), inset 0 0 0 3px rgba(255, 255, 255, 0.18);
+  animation: seal-ring 2.2s 1.2s ease-out infinite;
+  transition: transform 0.4s var(--ease), opacity 0.35s 0.05s;
+}
+.env-seal .wmark {
+  width: 64%;
+  height: auto;
+  --logo: #fff;
+  --eye-bg: #fff;
+  --pupil: var(--ink);
+}
+@keyframes seal-ring {
+  0% {
+    box-shadow: 0 6px 14px -4px rgba(0, 0, 60, 0.55), 0 0 0 0 rgba(255, 255, 255, 0.55);
+  }
+  100% {
+    box-shadow: 0 6px 14px -4px rgba(0, 0, 60, 0.55), 0 0 0 22px rgba(255, 255, 255, 0);
+  }
+}
+
+/* Opening: seal pops → flap folds back (and behind the letter) → letter slides up */
+.is-opening .env-seal,
+.is-out .env-seal {
+  transform: scale(1.35) rotate(-14deg);
+  opacity: 0;
+  animation: none;
+}
+.is-opening .env-flap,
+.is-out .env-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+  filter: brightness(0.93);
+}
+.is-opening .env-letter {
+  transform: translateY(-56%);
+}
+/* Out: the envelope drops away, the letter keeps rising and becomes the full invitation */
+.is-out .env-letter {
+  transform: translateY(-80%) scale(1.12);
+  opacity: 0;
+  transition: transform 0.6s var(--ease), opacity 0.5s 0.1s;
+}
+.is-out .env {
+  transform: translateY(60%) rotate(4deg);
+  opacity: 0;
+  transition: transform 0.65s cubic-bezier(0.6, 0, 0.8, 0.4), opacity 0.5s 0.15s;
+}
+
+/* ───── The letter ───── */
+.letter-wrap {
+  min-height: 100svh;
+  padding: 96px 16px 32px;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 22px;
+}
+.letter {
+  position: relative;
+  width: min(680px, 100%);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 18px;
+  padding: clamp(28px, 6vw, 56px);
+  box-shadow: 0 50px 80px -40px rgba(0, 0, 40, 0.7);
+  overflow: hidden;
+  animation: letter-in 0.9s var(--ease) both;
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--blue) 0 14px, #fff 14px 22px, var(--blue-soft) 22px 36px, #fff 36px 44px);
+}
+@keyframes letter-in {
+  from {
+    opacity: 0;
+    transform: translateY(70px) scale(0.86) rotate(-1.5deg);
+  }
+}
+
+.l-line {
+  animation: rise 0.7s var(--ease) both;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.12s);
+}
+.letter-logo {
+  display: block;
+  width: min(220px, 56%);
+  margin-bottom: clamp(22px, 4vw, 36px);
+  transition: transform 0.35s var(--ease);
+}
+.letter-logo:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+.letter-logo .wordmark {
+  width: 100%;
+  height: auto;
+}
+.l-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.l-title {
+  margin-top: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  font-size: clamp(2.8rem, 11vw, 5.4rem);
+  color: var(--blue);
+}
+.l-title-u {
+  position: relative;
+  display: inline-block;
+}
+.l-title-u svg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.2em;
+  width: 100%;
+  height: 0.28em;
+  overflow: visible;
+}
+.l-title-u path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+  animation: draw 0.9s 1.1s var(--ease) forwards;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.l-greet {
+  margin-top: clamp(28px, 5vw, 40px);
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+.l-body {
+  margin-top: 10px;
+  font-size: clamp(1rem, 2.3vw, 1.12rem);
+  color: #2a2a3d;
+}
+.l-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 26px;
+  padding: 18px 0;
+  border-top: 2px solid var(--line);
+  border-bottom: 2px solid var(--line);
+}
+.l-details dt {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+.l-details dd {
+  font-weight: 800;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+/* Early bird ticket: see "Ticket" in styles/global.css */
+.l-ticket .tkt-wrap {
+  margin-top: 28px;
+}
+
+.l-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+.l-sign {
+  margin-top: clamp(30px, 5vw, 44px);
+  font-size: 1rem;
+  color: #2a2a3d;
+  line-height: 1.7;
+}
+.l-sign strong {
+  color: var(--blue);
+  font-weight: 900;
+}
+
+.inv-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  animation: fade-in 0.6s 1.6s both;
+}
+.inv-foot a,
+.inv-foot button {
+  color: #fff;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(255, 255, 255, 0.4);
+}
+.inv-foot a:hover,
+.inv-foot button:hover {
+  text-decoration-color: #fff;
+}
+
+@media (max-width: 560px) {
+  .l-details {
+    grid-template-columns: 1fr;
+  }
+  .l-cta .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow,
+  .env-wrap,
+  .env-seal,
+  .inv-hint {
+    animation: none;
+  }
+  .snow {
+    display: none;
+  }
+  .letter,
+  .l-line,
+  .inv-foot {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+  .l-title-u path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
