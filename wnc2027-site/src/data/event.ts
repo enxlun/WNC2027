@@ -13,7 +13,7 @@ export const EVENT = {
   startISO: "2027-01-14T09:00:00+08:00",
   endISO: "2027-01-17T18:00:00+08:00",
   dateLabel: "14 – 17 January 2027",
-  expectedDelegates: 300,
+  expectedDelegates: 50,
 
   instagram: "wnc2027",
   instagramUrl: "https://www.instagram.com/wnc2027/",
