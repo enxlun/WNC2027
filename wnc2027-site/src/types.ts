@@ -38,16 +38,13 @@ export interface Facilitator {
   photo?: string;
 }
 
-export type CommitteeTeam = "Core" | "Programme" | "Experience" | "Partnerships" | "Communications";
-
-export interface CommitteeMember {
+/** One CC announcement poster. The poster already shows the names and role; these fields are for alt text. */
+export interface CommitteePoster {
   id: string;
-  name: string;
+  names: string[];
   role: string;
-  team: CommitteeTeam;
-  blurb: string;
-  instagram?: string;
-  photo?: string;
+  /** File in public/, e.g. "cc/01-altka-ccp.webp" (4:5 portrait) */
+  image: string;
 }
 
 export interface Room {

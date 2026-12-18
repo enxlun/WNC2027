@@ -11,6 +11,7 @@ import { Hero } from "./components/Hero";
 import { Marquee } from "./components/Marquee";
 import { Nav } from "./components/Nav";
 import { Register } from "./components/Register";
+import { StickyRegister } from "./components/StickyRegister";
 import { Venue } from "./components/Venue";
 import { ROOMS } from "./data/venue";
 
@@ -60,6 +61,7 @@ export default function App() {
         <Register />
       </main>
       <Footer />
+      <StickyRegister />
       <DraftNotice />
       <Cursor />
     </>

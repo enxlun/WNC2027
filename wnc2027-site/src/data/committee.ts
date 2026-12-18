@@ -1,17 +1,19 @@
-import type { CommitteeMember, CommitteeTeam } from "../types";
+import type { CommitteePoster } from "../types";
 
-export const TEAMS: CommitteeTeam[] = ["Core", "Programme", "Experience", "Partnerships", "Communications"];
-
-/** Sample conference committee (CC). Replace with the real team and add `photo` URLs. */
-export const COMMITTEE: CommitteeMember[] = [
-  { id: "c01", name: "Name Surname", role: "Conference President", team: "Core", blurb: "Leads the whole conference and is the first call for anything big." },
-  { id: "c02", name: "Name Surname", role: "Vice President, Operations", team: "Core", blurb: "Keeps logistics, venue and timelines on track." },
-  { id: "c03", name: "Name Surname", role: "Programme Lead", team: "Programme", blurb: "Owns the agenda, plenaries and workshop tracks." },
-  { id: "c04", name: "Name Surname", role: "Faci Coordinator", team: "Programme", blurb: "Looks after facilitators before and during the conference." },
-  { id: "c05", name: "Name Surname", role: "Delegate Experience Lead", team: "Experience", blurb: "Registration, accommodation, meals and the gala." },
-  { id: "c06", name: "Name Surname", role: "Logistics Coordinator", team: "Experience", blurb: "Transport, rooms and everything that needs to move." },
-  { id: "c07", name: "Name Surname", role: "Partnerships Lead", team: "Partnerships", blurb: "Brings in the partners and sponsors that make WNC possible." },
-  { id: "c08", name: "Name Surname", role: "Finance Coordinator", team: "Partnerships", blurb: "Budget, fees and payments." },
-  { id: "c09", name: "Name Surname", role: "Communications Lead", team: "Communications", blurb: "Runs @wnc2027 and every announcement you see." },
-  { id: "c10", name: "Name Surname", role: "Content & Design", team: "Communications", blurb: "Photos, video and the look of WNC 2027." },
+/**
+ * The conference committee (CC), in announcement order. The first poster opens in the centre
+ * of the carousel, so keep the CCP first. Poster images live in public/cc (880 × 1100 webp).
+ */
+export const COMMITTEE: CommitteePoster[] = [
+  { id: "altka", names: ["Altka"], role: "CCP, Conference Committee President", image: "cc/01-altka-ccp.webp" },
+  { id: "khishigee", names: ["Khishigee"], role: "CCVP Business Development", image: "cc/02-khishigee-business-development.webp" },
+  { id: "mira-yesu", names: ["Mira", "Yesu"], role: "CCVPs Delegate Service", image: "cc/03-mira-yesu-delegate-service.webp" },
+  { id: "topaz", names: ["Topaz"], role: "CCVP Finance & Legality", image: "cc/04-topaz-finance-legality.webp" },
+  { id: "enkhluun", names: ["Enkhluun"], role: "CCVP Marketing & Showcasing", image: "cc/05-enkhluun-marketing-showcasing.webp" },
+  { id: "tselmuun-baaskaa", names: ["Tselmuun", "Baaskaa"], role: "CCVPs Program & Logistic", image: "cc/06-tselmuun-baaskaa-program-logistic.webp" },
+  { id: "khishigmaa", names: ["Khishigmaa"], role: "CC member, Delegate Service", image: "cc/07-khishigmaa-delegate-service.webp" },
+  { id: "erkaa", names: ["Erkaa"], role: "CC member, Logistics", image: "cc/08-erkaa-logistics.webp" },
 ];
+
+/** Head count across all posters (two posters show two people). */
+export const COMMITTEE_SIZE = COMMITTEE.reduce((n, p) => n + p.names.length, 0);

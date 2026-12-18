@@ -14,6 +14,8 @@ export const EVENT = {
   endISO: "2027-01-17T18:00:00+08:00",
   dateLabel: "14 – 17 January 2027",
   expectedDelegates: 50,
+  /** Shown as "30+ Sessions" until the agenda is final. */
+  expectedSessions: 30,
 
   instagram: "wnc2027",
   instagramUrl: "https://www.instagram.com/wnc2027/",
@@ -48,7 +50,7 @@ export const EVENT = {
   comingSoon: {
     agenda: true,
     facilitators: true,
-    committee: true,
+    committee: false,
     venue: true,
     registration: false,
   },
@@ -75,6 +77,9 @@ export function formatAmount(n: number): string {
 export function formatPrice(n: number): string {
   return `${formatAmount(n)}₮`;
 }
+
+/** Early bird spots still open (0 = sold out). */
+export const EARLY_SPOTS_LEFT = Math.max(0, EVENT.earlyBirdSpots.total - (EVENT.earlyBirdSpots.taken as number));
 
 /** The tier on sale now (the early bird), if any */
 type Tier = (typeof EVENT.pricing)[number];

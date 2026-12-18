@@ -2931,3 +2931,194 @@ html.cursor-down .cursor-ring {
     letter-spacing: 0.12em;
   }
 }
+
+/* ───────── Register first: the hero's main action ───────── */
+.btn-xl {
+  padding: 1.05em 2.4em;
+  font-size: clamp(1.08rem, 1.7vw, 1.3rem);
+}
+.btn-xl svg {
+  width: 17px;
+  height: 17px;
+}
+.hero-register {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  margin-block: 8px 2px;
+}
+.hero-reg-btn {
+  position: relative;
+  box-shadow: 0 18px 38px -14px rgba(0, 0, 208, 0.8);
+}
+/* A ring that keeps rippling out of the button */
+.hero-reg-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: reg-ring 2.2s ease-out infinite;
+}
+@keyframes reg-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 0, 208, 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 22px rgba(0, 0, 208, 0);
+  }
+}
+/* Pops in first once the hero shows ("backwards" so hover can still lift it afterwards) */
+.hero.is-ready .hero-reg-btn {
+  animation: reg-pop 0.75s 0.15s var(--ease) backwards;
+}
+@keyframes reg-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.07);
+  }
+  100% {
+    transform: none;
+  }
+}
+.hero-offer {
+  display: block;
+  max-width: 100%;
+  text-align: center;
+  padding: 0.55em 1.15em;
+  border-radius: 18px;
+  background: var(--tint);
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 0.86rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.hero-offer .soon-dot {
+  display: inline-block;
+  margin-right: 8px;
+  vertical-align: 0.1em;
+}
+.hero-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-underline-offset: 3px;
+}
+.hero-more:hover {
+  color: var(--blue);
+}
+.hero-more svg {
+  width: 12px;
+  height: 12px;
+}
+/* A slightly smaller logo on desktop so the register button sits higher up */
+@media (min-width: 681px) {
+  .hero-logo {
+    max-height: 31svh;
+  }
+}
+@media (max-width: 680px) {
+  .hero-body {
+    gap: 14px;
+  }
+  .hero-reg-btn {
+    width: min(100%, 340px);
+  }
+  .hero-offer {
+    font-size: 0.78rem;
+  }
+}
+
+/* Phones and tablets: a register bar pinned to the bottom (components/StickyRegister) */
+.sticky-reg {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 45;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 8px 8px 8px 20px;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: var(--blue);
+  color: #fff;
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 50, 0.65);
+  transform: translateY(150%);
+  opacity: 0;
+  transition: transform 0.45s var(--ease), opacity 0.3s;
+}
+.sticky-reg.is-on {
+  transform: none;
+  opacity: 1;
+}
+@media (max-width: 900px) {
+  .sticky-reg {
+    display: flex;
+  }
+}
+.sticky-reg-offer {
+  display: grid;
+  line-height: 1.15;
+  min-width: 0;
+}
+.sticky-reg-offer strong {
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+.sticky-reg-offer span {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sticky-reg-btn {
+  flex: none;
+  padding: 0.85em 1.5em;
+}
+
+/* ───────── CC announcement posters in the carousel ───────── */
+.carousel--posters {
+  --w: min(360px, 76vw);
+  --step: calc(var(--w) * 0.6);
+}
+.cc-poster {
+  --rx: 0deg;
+  --ry: 0deg;
+  margin: 0;
+  aspect-ratio: 4 / 5;
+  border: 2px solid #fff;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--blue-deep);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s var(--ease), box-shadow 0.3s var(--ease);
+}
+.cc-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.carousel-card.is-active > .cc-poster {
+  box-shadow: 10px 10px 0 var(--ink);
+}

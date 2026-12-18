@@ -36,7 +36,7 @@ function AgendaSoon() {
               day by day.
             </>
           }
-          lead={`Four days, ${EVENT.dateLabel}. The full programme is being finalised and will be released here soon.`}
+          lead={`Four days and ${EVENT.expectedSessions}+ sessions, ${EVENT.dateLabel}. The full programme is being finalised and will be released here soon.`}
         />
         <div className="agenda-soon">
           <Reveal className="agenda-soon-days">

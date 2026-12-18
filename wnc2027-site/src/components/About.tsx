@@ -1,4 +1,4 @@
-import { DAYS, SESSIONS } from "../data/agenda";
+import { DAYS } from "../data/agenda";
 import { EVENT } from "../data/event";
 import { FACILITATORS } from "../data/facilitators";
 import { useCountUp } from "../hooks/useCountUp";
@@ -46,7 +46,7 @@ export function About() {
         <Reveal className="stats" delay={80}>
           <Stat value={EVENT.expectedDelegates} suffix="+" label="Delegates expected" />
           <Stat value={DAYS.length} label="Days" />
-          <Stat value={SESSIONS.length} label="Sessions" />
+          <Stat value={EVENT.expectedSessions} suffix="+" label="Sessions" />
           {!EVENT.comingSoon.facilitators && <Stat value={FACILITATORS.length} label="Facilitators" />}
         </Reveal>
 

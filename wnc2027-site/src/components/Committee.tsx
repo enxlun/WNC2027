@@ -1,13 +1,13 @@
-import { useMemo, useState, type PointerEvent } from "react";
-import { COMMITTEE, TEAMS } from "../data/committee";
+import type { PointerEvent } from "react";
+import { COMMITTEE, COMMITTEE_SIZE } from "../data/committee";
 import { EVENT } from "../data/event";
-import type { CommitteeMember, CommitteeTeam } from "../types";
+import type { CommitteePoster } from "../types";
 import { Carousel, MysteryCard } from "./Carousel";
 import { Roll } from "./Roll";
-import { EyeAvatar } from "./Logo";
 import { Reveal, SectionHead } from "./Reveal";
 
 function tilt(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
   const el = e.currentTarget;
   const r = el.getBoundingClientRect();
   el.style.setProperty("--rx", `${(-((e.clientY - r.top) / r.height - 0.5) * 7).toFixed(2)}deg`);
@@ -19,6 +19,13 @@ function untilt(e: PointerEvent<HTMLElement>) {
 }
 
 const SOON_COUNT = 7;
+const TITLE = (
+  <>
+    The people
+    <br />
+    behind it.
+  </>
+);
 
 export function Committee() {
   if (EVENT.comingSoon.committee) {
@@ -27,13 +34,7 @@ export function Committee() {
         <div className="container">
           <SectionHead
             eyebrow="CC · Conference committee"
-            title={
-              <>
-                The people
-                <br />
-                behind it.
-              </>
-            }
+            title={TITLE}
             lead={`Members of ${EVENT.org} are putting WNC 2027 together. The full conference committee will be introduced soon.`}
           />
           <Reveal delay={60}>
@@ -53,46 +54,20 @@ export function Committee() {
       </section>
     );
   }
-  return <CommitteeList />;
-}
-
-function CommitteeList() {
-  const [team, setTeam] = useState<CommitteeTeam | "All">("All");
-  const members = useMemo(() => COMMITTEE.filter((m) => team === "All" || m.team === team), [team]);
 
   return (
     <section id="committee" className="section section--blue">
       <div className="container">
         <SectionHead
-          eyebrow="CC · Conference committee"
-          title={
-            <>
-              The people
-              <br />
-              behind it.
-            </>
-          }
-          lead={`${COMMITTEE.length} members of ${EVENT.org} organise WNC 2027. Got a question? Find the right team below, or message @${EVENT.instagram}.`}
+          eyebrow="CC · Meet the conference committee"
+          title={TITLE}
+          lead={`${COMMITTEE_SIZE} members of ${EVENT.org} are putting WNC 2027 together. Swipe through the team, and message @${EVENT.instagram} with any question.`}
         />
-
-        <Reveal className="chips chips--center chips--inverse" delay={40}>
-          {(["All", ...TEAMS] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              className={`chip chip-btn ${team === t ? "is-on" : ""}`}
-              aria-pressed={team === t}
-              onClick={() => setTeam(t)}
-            >
-              {t}
-            </button>
-          ))}
-        </Reveal>
-
         <Reveal delay={60}>
-          <Carousel key={team} label="Conference committee" tone="blue">
-            {members.map((m) => (
-              <Member key={m.id} m={m} />
+          {/* The first poster (the CCP) opens in the centre */}
+          <Carousel label="Conference committee" tone="blue" className="carousel--posters">
+            {COMMITTEE.map((p) => (
+              <Poster key={p.id} p={p} />
             ))}
           </Carousel>
         </Reveal>
@@ -101,23 +76,19 @@ function CommitteeList() {
   );
 }
 
-function Member({ m }: { m: CommitteeMember }) {
+function Poster({ p }: { p: CommitteePoster }) {
+  const names = p.names.join(" and ");
   return (
-    <article className="person person--cc" onPointerMove={tilt} onPointerLeave={untilt}>
-      <div className="person-visual">
-        {m.photo ? <img src={m.photo} alt={m.name} loading="lazy" /> : <EyeAvatar label={`${m.name} avatar`} />}
-        <span className="person-track">{m.team}</span>
-      </div>
-      <div className="person-body">
-        <h3>{m.name}</h3>
-        <p className="person-role">{m.role}</p>
-        <p className="person-topic">{m.blurb}</p>
-        {m.instagram && (
-          <a className="person-ig" href={`https://www.instagram.com/${m.instagram}/`} target="_blank" rel="noreferrer">
-            @{m.instagram}
-          </a>
-        )}
-      </div>
-    </article>
+    <figure className="cc-poster" onPointerMove={tilt} onPointerLeave={untilt}>
+      <img
+        src={p.image}
+        alt={`${names}, ${p.role}`}
+        width={880}
+        height={1100}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+      />
+    </figure>
   );
 }
