@@ -31,7 +31,7 @@ export const EVENT = {
    * Early bird spots. Raise `taken` by one each time a delegate pays the early bird fee;
    * the bar on the ticket fills up, and at taken = total it shows "Sold out".
    */
-  earlyBirdSpots: { total: 6, taken: 4 },
+  earlyBirdSpots: { total: 6, taken: 5 },
 
   /**
    * Delegate fee tiers, in order. `price: null` keeps a tier's price hidden ("revealed later").
