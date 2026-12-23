@@ -31,14 +31,14 @@ export const EVENT = {
    * Early bird spots. Raise `taken` by one each time a delegate pays the early bird fee;
    * the bar on the ticket fills up, and at taken = total it shows "Sold out".
    */
-  earlyBirdSpots: { total: 6, taken: 5 },
+  earlyBirdSpots: { total: 6, taken: 6 },
 
   /**
    * Delegate fee tiers, in order. `price: null` keeps a tier's price hidden ("revealed later").
    * `open: true` marks the tier that is on sale now.
    */
   pricing: [
-    { id: "early", label: "Early bird", price: 379999, open: true },
+    { id: "early", label: "Early bird", price: 379999, open: false },
     { id: "regular", label: "Regular", price: null, open: false },
     { id: "late", label: "Late bird", price: null, open: false },
   ],
