@@ -38,7 +38,7 @@ export const EVENT = {
    * `open: true` marks the tier that is on sale now.
    */
   pricing: [
-    { id: "early", label: "Early bird", price: 379999, open: false },
+    { id: "early", label: "Early bird", price: 379999, open: true },
     { id: "regular", label: "Regular", price: null, open: false },
     { id: "late", label: "Late bird", price: null, open: false },
   ],
