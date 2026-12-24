@@ -1,7 +1,14 @@
 import type { FaqItem } from "../types";
-import { EVENT, OPEN_TIER, formatPrice } from "./event";
+import { EARLY_OPEN, EVENT, OPEN_TIER, formatPrice } from "./event";
 
-const EARLY = OPEN_TIER ? `${formatPrice(OPEN_TIER.price)}, until ${EVENT.earlyBirdEnds}` : "to be announced";
+const LATE_HIDDEN = EVENT.pricing.some((t) => t.id === "late" && t.price === null);
+
+/** Follows the tier that is on sale in event.ts */
+const FEE = !OPEN_TIER
+  ? "The fees are to be announced."
+  : EARLY_OPEN
+    ? `The early bird fee is ${formatPrice(OPEN_TIER.price)}, until ${EVENT.earlyBirdEnds}. Regular and late bird prices will be revealed later, so register early.`
+    : `The early bird is sold out. The ${OPEN_TIER.label.toLowerCase()} fee is ${formatPrice(OPEN_TIER.price)} per delegate.${LATE_HIDDEN ? " The late bird price will be revealed later." : ""}`;
 
 /** Sample FAQ. Fill in real answers once policies and fees are confirmed. */
 export const FAQ: FaqItem[] = [
@@ -12,6 +19,6 @@ export const FAQ: FaqItem[] = [
   { id: "q5", category: "At the venue", q: "What is the dress code?", a: "Smart casual for sessions. The winter gala is dressy. Bring something comfortable and warm for walking outside." },
   { id: "q6", category: "At the venue", q: "Is there a code of conduct?", a: "Yes. WNC is a safe, respectful space for everyone. Anyone who feels unsafe can speak to any CC member at once." },
   { id: "q7", category: "Money & registration", q: "How do I register?", a: "Use the Register button at the bottom of this page. It opens our Google Form: fill it in with your details and any dietary needs." },
-  { id: "q8", category: "Money & registration", q: "How much is the delegate fee?", a: `There are three prices: early bird, regular and late bird. The early bird fee is ${EARLY}. Regular and late bird prices will be revealed later, so register early. Follow @wnc2027 for updates.` },
+  { id: "q8", category: "Money & registration", q: "How much is the delegate fee?", a: `There are three prices: early bird, regular and late bird. ${FEE} Follow @wnc2027 for updates.` },
   { id: "q9", category: "Money & registration", q: "What if I can't come after registering?", a: "Message the CC as early as you can through Instagram and we will explain what is possible." },
 ];

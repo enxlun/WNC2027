@@ -24,18 +24,19 @@ All the words live in typed files in `src/data/`. TypeScript tells you if a fiel
 | `venue.ts` | Venue details, getting here, where to stay, rooms (floor plan), packing list |
 | `facilitators.ts` | Facilitator cards. Add `photo: "https://…"` to replace the eye avatar |
 | `committee.ts` | Conference committee (CC) by team. Same `photo` option |
+| `merch.ts` | Merch shop items. Add `image` and `price` to an item once its design is ready; until then it shows "TBA" |
 | `faq.ts` | FAQ questions and answers |
 
 The agenda, facilitators, the CC and the venue show a **coming soon** panel while their flag in `EVENT.comingSoon` is `true`. Fill in the matching data file, then set the flag to `false`.
 
 ## Registration & prices
 
-In `src/data/event.ts`: paste the Google Form link into `registerUrl` (while it is empty the Register buttons say "Form opens soon").
-`pricing` holds the three tiers; a tier with `price: null` shows as "revealed later".
+In `src/data/event.ts`: paste the Google Form link into `registerUrl` (while it is empty the Register buttons say "Form coming soon").
+`pricing` holds the three tiers; a tier with `price: null` shows as "revealed later", and `open: true` marks the one on sale. The hero, ticket, FAQ and price track all follow it.
 
 ## The invitation page (`/invite`)
 
-A second page in the same app: an envelope sealed with the WNC eye that opens into an animated invitation letter with the early bird price.
+A second page in the same app: an envelope sealed with the WNC eye that opens into an animated invitation letter with the price on sale.
 Send `https://<your-vercel-domain>/invite` by email. The logo on it leads to the main site; the main site never links back to it, and it is marked `noindex`.
 Files: `invite/index.html`, `src/invite/`. It reads the same `event.ts`, so the dates, price and form link stay in sync.
 

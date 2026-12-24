@@ -21,9 +21,9 @@ export const EVENT = {
   instagramUrl: "https://www.instagram.com/wnc2027/",
   /**
    * Google Form link for registration. Paste it between the quotes, e.g. "https://forms.gle/xxxx".
-   * While it is empty, every Register button (main site and /invite) shows "Form opens soon" instead of a dead link.
+   * While it is empty, every Register button (main site and /invite) shows "Form coming soon" instead of a dead link.
    */
-  registerUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc3IhE0tiozMgyhF5ycojjseOTa4TJPGX_1UQcmk6lGF2-ILw/viewform",
+  registerUrl: "",
   registrationDeadline: "TBA",
   /** Last day of the early bird price. Shown on the ticket, the price track and in the FAQ. */
   earlyBirdEnds: "23 December",
@@ -38,8 +38,8 @@ export const EVENT = {
    * `open: true` marks the tier that is on sale now.
    */
   pricing: [
-    { id: "early", label: "Early bird", price: 379999, open: true },
-    { id: "regular", label: "Regular", price: null, open: false },
+    { id: "early", label: "Early bird", price: 379999, open: false },
+    { id: "regular", label: "Regular", price: 409999, open: true },
     { id: "late", label: "Late bird", price: null, open: false },
   ],
 
@@ -65,6 +65,7 @@ export const NAV_LINKS = [
   { id: "venue", label: "Venue" },
   { id: "facilitators", label: "Facis" },
   { id: "committee", label: "CC" },
+  { id: "merch", label: "Merch" },
   { id: "faq", label: "FAQ" },
 ] as const;
 
@@ -81,6 +82,9 @@ export function formatPrice(n: number): string {
 /** Early bird spots still open (0 = sold out). */
 export const EARLY_SPOTS_LEFT = Math.max(0, EVENT.earlyBirdSpots.total - (EVENT.earlyBirdSpots.taken as number));
 
-/** The tier on sale now (the early bird), if any */
+/** The tier on sale now, if any */
 type Tier = (typeof EVENT.pricing)[number];
 export const OPEN_TIER = EVENT.pricing.find((t): t is Extract<Tier, { price: number }> => t.open && t.price !== null);
+
+/** True while the early bird is the tier on sale. The spots meter, its end date and the "best price" line only show then. */
+export const EARLY_OPEN = OPEN_TIER?.id === "early";

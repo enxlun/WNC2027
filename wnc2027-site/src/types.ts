@@ -47,6 +47,15 @@ export interface CommitteePoster {
   image: string;
 }
 
+export interface MerchItem {
+  id: "hoodie" | "tshirt" | "bottle" | "wristband" | "sticker" | "pin";
+  name: string;
+  /** Price in MNT. `null` shows "Price TBA". */
+  price: number | null;
+  /** Picture in public/, e.g. "merch/hoodie.webp" (4:3 works best). Without one, a "?" silhouette is shown. */
+  image?: string;
+}
+
 export interface Room {
   id: string;
   name: string;

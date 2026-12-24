@@ -4,6 +4,7 @@ import { FACILITATORS } from "../data/facilitators";
 import { useCountUp } from "../hooks/useCountUp";
 import { useInView } from "../hooks/useInView";
 import { Reveal, SectionHead } from "./Reveal";
+import { Star } from "./Star";
 
 function Stat({ value, label, suffix = "" }: { value: number; label: string; suffix?: string }) {
   const [ref, inView] = useInView<HTMLDivElement>();
@@ -28,6 +29,7 @@ const PILLARS = [
 export function About() {
   return (
     <section id="about" className="section section--blue">
+      <Star className="star-about" />
       <div className="container">
         <SectionHead
           eyebrow="About WNC 2027"

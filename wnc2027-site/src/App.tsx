@@ -9,6 +9,7 @@ import { Faq } from "./components/Faq";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Marquee } from "./components/Marquee";
+import { Merch } from "./components/Merch";
 import { Nav } from "./components/Nav";
 import { Register } from "./components/Register";
 import { StickyRegister } from "./components/StickyRegister";
@@ -57,6 +58,7 @@ export default function App() {
         <Venue roomId={roomId} onRoomChange={setRoomId} />
         <Facilitators focusId={faci.id} nonce={faci.nonce} />
         <Committee />
+        <Merch />
         <Faq />
         <Register />
       </main>

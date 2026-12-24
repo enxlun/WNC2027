@@ -3122,3 +3122,245 @@ html.cursor-down .cursor-ring {
 .carousel-card.is-active > .cc-poster {
   box-shadow: 10px 10px 0 var(--ink);
 }
+
+/* ───────── Star accents (components/Star) ─────────
+   Kept sparse on purpose: two in the hero, one each in About, Merch and Register, and the marquee dividers. */
+.accent-star {
+  --tilt: 0deg;
+  display: block;
+  height: auto;
+  color: var(--blue);
+  rotate: var(--tilt);
+  pointer-events: none;
+}
+.star-hero-a,
+.star-hero-b,
+.star-about,
+.star-register {
+  position: absolute;
+  animation: star-sway 7s ease-in-out infinite alternate;
+}
+@keyframes star-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.star-hero-a {
+  width: clamp(110px, 12vw, 190px);
+  left: clamp(20px, 7vw, 130px);
+  bottom: 15%;
+}
+.star-hero-b {
+  --tilt: 24deg;
+  width: clamp(52px, 5vw, 78px);
+  right: clamp(28px, 11vw, 190px);
+  bottom: 40%; /* below the logo: beside it, the star can touch the dot after "WNC" on narrower screens */
+  animation-delay: -3s;
+}
+/* They pop in once the logo intro has finished */
+.hero .accent-star {
+  transition: opacity 0.6s, scale 0.8s var(--ease);
+}
+.hero:not(.is-ready) .accent-star {
+  opacity: 0;
+  scale: 0.3;
+}
+/* The star's own brighter blue: tone on tone here, a quiet glow of colour on the ink section */
+.star-about,
+.star-register {
+  color: #0029ff;
+}
+.section:has(> .accent-star) {
+  overflow: hidden;
+}
+.section > .accent-star + .container {
+  position: relative;
+}
+.star-about {
+  width: clamp(300px, 36vw, 560px);
+  right: clamp(-150px, -5vw, -40px);
+  top: 5%;
+}
+.star-register {
+  --tilt: -14deg;
+  width: clamp(120px, 15vw, 220px);
+  right: clamp(20px, 9vw, 150px);
+  top: 8%;
+}
+.marquee-row .star-marquee {
+  width: 30px;
+  flex: none;
+  color: #fff;
+}
+.merch-title-end {
+  position: relative;
+  display: inline-block;
+}
+.star-merch {
+  --tilt: 12deg;
+  position: absolute;
+  width: 0.62em;
+  left: calc(100% + 0.16em);
+  top: 0.08em;
+}
+@media (max-width: 900px) {
+  .star-hero-a {
+    width: 54px;
+    left: 14px;
+    bottom: 16px;
+  }
+  .star-hero-b {
+    width: 34px;
+    right: 24px;
+    bottom: 28px;
+  }
+  .star-about {
+    width: 170px;
+    right: -84px;
+    top: 48px;
+  }
+  .star-register {
+    width: 88px;
+    right: 18px;
+    top: 92px;
+  }
+}
+
+/* ───────── Merch shop (components/Merch) ───────── */
+.merch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+.merch-card {
+  height: 100%;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+}
+.merch-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 8px 0 var(--blue);
+}
+.merch-visual {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid var(--ink);
+  background: radial-gradient(circle at center, rgba(0, 0, 208, 0.12) 1.5px, transparent 2px) 0 0 / 22px 22px, #fff;
+}
+.merch-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.merch-art {
+  height: 78%;
+  width: auto;
+  aspect-ratio: 1;
+  position: absolute;
+  transition: transform 0.5s var(--ease);
+}
+.merch-card:hover .merch-art {
+  transform: rotate(-4deg) scale(1.05);
+}
+.m-fill {
+  fill: var(--blue);
+}
+.m-dark {
+  fill: var(--ink);
+}
+.m-edge {
+  stroke: #fff;
+  stroke-width: 3;
+}
+.m-line,
+.m-shine,
+.m-loop {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.m-shine {
+  stroke-width: 7;
+}
+.m-loop {
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+.m-peel {
+  fill: #fff;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+.m-q {
+  fill: #fff;
+  font-weight: 900;
+}
+.merch-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 0.4em 0.9em;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+}
+.merch-body {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  padding: 18px 20px 20px;
+}
+.merch-body h3 {
+  grid-column: 1 / -1;
+  font-weight: 900;
+  font-size: clamp(1.05rem, 1.9vw, 1.45rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.merch-note {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.merch-price {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--blue);
+}
+.merch .carousel-note p {
+  text-wrap: balance;
+}
+@media (max-width: 680px) {
+  .merch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .merch-visual {
+    aspect-ratio: 1;
+  }
+  .merch-tag {
+    top: 8px;
+    right: 8px;
+  }
+  .merch-body {
+    grid-template-columns: 1fr;
+    padding: 14px 14px 16px;
+  }
+}

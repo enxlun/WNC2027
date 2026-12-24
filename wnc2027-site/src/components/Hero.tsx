@@ -1,19 +1,22 @@
 import { useEffect, useState } from "react";
-import { EARLY_SPOTS_LEFT, EVENT, OPEN_TIER, formatPrice } from "../data/event";
+import { EARLY_OPEN, EARLY_SPOTS_LEFT, EVENT, OPEN_TIER, formatPrice } from "../data/event";
 import { useCountdown } from "../hooks/useCountdown";
 import { Wordmark } from "./Logo";
 import { RegisterButton } from "./Register";
 import { RotatingWords } from "./RotatingWords";
+import { Star } from "./Star";
 
 const ROTATE = ["learn", "connect", "decide", "celebrate"] as const;
 const SOON = EVENT.comingSoon.registration;
 
-/** "Early bird 379'999₮ · 4 of 6 spots left · ends 23 December" under the hero button */
+/** The price on sale, under the hero button: "Regular 409'999₮ · early bird sold out" */
 const OFFER =
   !SOON && OPEN_TIER
-    ? EARLY_SPOTS_LEFT > 0
-      ? `${OPEN_TIER.label} ${formatPrice(OPEN_TIER.price)} · ${EARLY_SPOTS_LEFT} of ${EVENT.earlyBirdSpots.total} spots left · ends ${EVENT.earlyBirdEnds}`
-      : `${OPEN_TIER.label} sold out · regular price coming soon`
+    ? !EARLY_OPEN
+      ? `${OPEN_TIER.label} ${formatPrice(OPEN_TIER.price)} · early bird sold out`
+      : EARLY_SPOTS_LEFT > 0
+        ? `${OPEN_TIER.label} ${formatPrice(OPEN_TIER.price)} · ${EARLY_SPOTS_LEFT} of ${EVENT.earlyBirdSpots.total} spots left · ends ${EVENT.earlyBirdEnds}`
+        : `${OPEN_TIER.label} sold out · regular price coming soon`
     : null;
 
 function Tile({ value, label }: { value: number; label: string }) {
@@ -40,6 +43,8 @@ export function Hero({ intro }: { intro: boolean }) {
 
   return (
     <section id="home" className={`hero ${ready ? "is-ready" : ""}`}>
+      <Star className="star-hero-a" />
+      <Star className="star-hero-b" />
       <div className="hero-stage">
         <h1 className="sr-only">
           {EVENT.fullName}, {EVENT.org}
@@ -69,7 +74,7 @@ export function Hero({ intro }: { intro: boolean }) {
           )}
           {!SOON && (
             <a className="hero-more" href="#register">
-              Price, steps and early bird spots
+              {EARLY_OPEN ? "Price, steps and early bird spots" : "Price and steps"}
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M8 3v10M4 9l4 4 4-4" />
               </svg>

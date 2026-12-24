@@ -1,18 +1,21 @@
 import { useEffect, useState, type CSSProperties, type PointerEvent } from "react";
-import { EVENT, OPEN_TIER, formatAmount, formatPrice } from "../data/event";
+import { EARLY_OPEN, EVENT, OPEN_TIER, formatAmount, formatPrice } from "../data/event";
 import { useCountUp } from "../hooks/useCountUp";
 import { useInView } from "../hooks/useInView";
 import { EyeAvatar } from "./Logo";
 import { Reveal } from "./Reveal";
 import { Roll } from "./Roll";
+import { Star } from "./Star";
 
 const SOON = EVENT.comingSoon.registration;
 const FORM = EVENT.registerUrl as string;
-const EARLY = OPEN_TIER ? formatPrice(OPEN_TIER.price) : null;
+const PRICE = OPEN_TIER ? formatPrice(OPEN_TIER.price) : null;
 const SPOTS: number = EVENT.earlyBirdSpots.total;
 const TAKEN = Math.min(SPOTS, Math.max(0, EVENT.earlyBirdSpots.taken as number));
 const LEFT = SPOTS - TAKEN;
 const SOLD_OUT = LEFT === 0;
+/** "now open" until the form link is in, so the ticket never promises a sale it cannot make yet */
+const ON_SALE = FORM ? "on sale now" : "now open";
 
 const STEPS = [
   SOON
@@ -21,9 +24,11 @@ const STEPS = [
   {
     n: "2",
     title: "Confirm",
-    body: EARLY
-      ? `Pay the delegate fee and keep your confirmation. Register by ${EVENT.earlyBirdEnds} to get the early bird price of ${EARLY}.`
-      : "Pay the delegate fee once it is announced and keep your confirmation.",
+    body: EARLY_OPEN
+      ? `Pay the delegate fee and keep your confirmation. Register by ${EVENT.earlyBirdEnds} to get the early bird price of ${PRICE}.`
+      : OPEN_TIER
+        ? `Pay the ${OPEN_TIER.label.toLowerCase()} price of ${PRICE} and keep your confirmation.`
+        : "Pay the delegate fee once it is announced and keep your confirmation.",
   },
   { n: "3", title: "Get ready", body: "Pack for winter, star your sessions and meet us in Mongolia." },
 ];
@@ -34,7 +39,7 @@ export function RegisterButton({ className = "btn btn-light btn-lg", label = "Re
     return (
       <span className={`${className} is-disabled`} aria-disabled="true">
         <span className="soon-dot" aria-hidden="true" />
-        {SOON ? "Registration opens soon" : "Form opens soon"}
+        {SOON ? "Registration opens soon" : "Form coming soon"}
       </span>
     );
   }
@@ -51,7 +56,7 @@ export function RegisterButton({ className = "btn btn-light btn-lg", label = "Re
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /**
- * The early bird ticket: price counts up when it scrolls into view, a light sweeps across it,
+ * The ticket for the tier on sale: price counts up when it scrolls into view, a light sweeps across it,
  * and it tilts toward the mouse. Used on the main site (Register) and on /invite.
  * Renders nothing while no tier is on sale.
  */
@@ -91,7 +96,7 @@ export function Ticket({ delay = 250 }: { delay?: number }) {
           <div className="tkt-top">
             <span className="tkt-pill">
               <span className="soon-dot" aria-hidden="true" />
-              {OPEN_TIER.label} · {SOLD_OUT ? "sold out" : "on sale now"}
+              {OPEN_TIER.label} · {EARLY_OPEN && SOLD_OUT ? "sold out" : ON_SALE}
             </span>
             <span className="tkt-type">Delegate pass</span>
           </div>
@@ -107,33 +112,35 @@ export function Ticket({ delay = 250 }: { delay?: number }) {
               <span className="tkt-cur">₮</span>
             </span>
           </p>
-          <p className="tkt-per">per delegate · the best price WNC 2027 will have</p>
+          <p className="tkt-per">per delegate · {EARLY_OPEN ? "the best price WNC 2027 will have" : "early bird is sold out"}</p>
 
-          <div className={`tkt-stock ${LEFT > 0 && LEFT <= 2 ? "is-low" : ""}`}>
-            <div className="tkt-stock-head">
-              <span>Early bird spots</span>
-              <strong>{SOLD_OUT ? "Sold out" : `${LEFT} of ${SPOTS} left`}</strong>
+          {EARLY_OPEN && (
+            <div className={`tkt-stock ${LEFT > 0 && LEFT <= 2 ? "is-low" : ""}`}>
+              <div className="tkt-stock-head">
+                <span>Early bird spots</span>
+                <strong>{SOLD_OUT ? "Sold out" : `${LEFT} of ${SPOTS} left`}</strong>
+              </div>
+              <div
+                className="tkt-stock-bar"
+                role="meter"
+                aria-label="Early bird spots taken"
+                aria-valuemin={0}
+                aria-valuemax={SPOTS}
+                aria-valuenow={TAKEN}
+                aria-valuetext={`${TAKEN} of ${SPOTS} taken, ${LEFT} left`}
+                style={{ "--n": SPOTS } as CSSProperties}
+              >
+                {Array.from({ length: SPOTS }, (_, i) => (
+                  <span key={i} className={i < TAKEN ? "is-taken" : ""} style={{ "--i": i } as CSSProperties} />
+                ))}
+              </div>
+              <p className="tkt-stock-note">
+                {SOLD_OUT
+                  ? "All early bird spots are taken. Regular price coming soon."
+                  : <>Ends <strong>{EVENT.earlyBirdEnds}</strong> or when all {SPOTS} spots are taken, whichever comes first.</>}
+              </p>
             </div>
-            <div
-              className="tkt-stock-bar"
-              role="meter"
-              aria-label="Early bird spots taken"
-              aria-valuemin={0}
-              aria-valuemax={SPOTS}
-              aria-valuenow={TAKEN}
-              aria-valuetext={`${TAKEN} of ${SPOTS} taken, ${LEFT} left`}
-              style={{ "--n": SPOTS } as CSSProperties}
-            >
-              {Array.from({ length: SPOTS }, (_, i) => (
-                <span key={i} className={i < TAKEN ? "is-taken" : ""} style={{ "--i": i } as CSSProperties} />
-              ))}
-            </div>
-            <p className="tkt-stock-note">
-              {SOLD_OUT
-                ? "All early bird spots are taken. Regular price coming soon."
-                : <>Ends <strong>{EVENT.earlyBirdEnds}</strong> or when all {SPOTS} spots are taken, whichever comes first.</>}
-            </p>
-          </div>
+          )}
 
           <dl className="tkt-meta">
             <div>
@@ -176,6 +183,13 @@ function LockIcon() {
   );
 }
 
+function tierNote(t: (typeof EVENT.pricing)[number]): string {
+  const early = t.id === "early";
+  if (early && SOLD_OUT) return "Sold out";
+  if (t.open) return early ? `${LEFT} of ${SPOTS} spots left` : FORM ? "On sale now" : "Now open";
+  return t.price === null ? "Revealed later" : "Closed";
+}
+
 /** Early bird → Regular → Late bird, as a track: the tier on sale glows, the rest stay locked until revealed. */
 export function TierTrack() {
   if (SOON) return null;
@@ -198,7 +212,7 @@ export function TierTrack() {
             ) : (
               <strong className="track-price">{formatPrice(t.price)}</strong>
             )}
-            <span className="track-note">{t.open ? (SOLD_OUT ? "Sold out" : `${LEFT} of ${SPOTS} spots left`) : t.price === null ? "Revealed later" : "Closed"}</span>
+            <span className="track-note">{tierNote(t)}</span>
           </li>
         );
       })}
@@ -210,10 +224,11 @@ export function Register() {
   const ticket = !SOON && !!OPEN_TIER;
   return (
     <section id="register" className="section section--ink">
+      <Star className="star-register" />
       <div className="container">
         <Reveal className="register">
           <div className="register-main">
-            <p className="eyebrow">Register{SOON ? " · Coming soon" : EARLY ? " · Early bird open" : ""}</p>
+            <p className="eyebrow">Register{SOON ? " · Coming soon" : OPEN_TIER ? ` · ${OPEN_TIER.label} ${EARLY_OPEN ? "open" : "price now open"}` : ""}</p>
             <h2 className="display">
               See you in
               <br />
@@ -234,13 +249,13 @@ export function Register() {
             </div>
             <dl className="register-facts">
               <div>
-                <dt>{SOON ? "Opens" : ticket ? "Early bird ends" : "Deadline"}</dt>
-                <dd>{SOON ? "Coming soon" : ticket ? EVENT.earlyBirdEnds : EVENT.registrationDeadline}</dd>
+                <dt>{SOON ? "Opens" : EARLY_OPEN ? "Early bird ends" : "Deadline"}</dt>
+                <dd>{SOON ? "Coming soon" : EARLY_OPEN ? EVENT.earlyBirdEnds : EVENT.registrationDeadline}</dd>
               </div>
               {!ticket && (
                 <div>
                   <dt>Delegate fee</dt>
-                  <dd>{EARLY ? `From ${EARLY}` : "To be announced"}</dd>
+                  <dd>{PRICE ? `From ${PRICE}` : "To be announced"}</dd>
                 </div>
               )}
               <div>
