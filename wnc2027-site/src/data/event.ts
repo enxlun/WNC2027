@@ -23,7 +23,7 @@ export const EVENT = {
    * Google Form link for registration. Paste it between the quotes, e.g. "https://forms.gle/xxxx".
    * While it is empty, every Register button (main site and /invite) shows "Form coming soon" instead of a dead link.
    */
-  registerUrl: "",
+  registerUrl: "https://docs.google.com/forms/d/e/1FAIpQLSeD2A6JF0Ds_IEzvvM0olFB4lzeKjt3cAOZepiM0U8TQigYdg/viewform",
   registrationDeadline: "TBA",
   /** Last day of the early bird price. Shown on the ticket, the price track and in the FAQ. */
   earlyBirdEnds: "23 December",
