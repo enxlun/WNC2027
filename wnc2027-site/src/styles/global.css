@@ -1994,6 +1994,7 @@ a:focus-visible .roll > :last-child {
   margin-bottom: -0.12em;
   color: var(--blue);
   perspective: 600px;
+  transition: width 0.75s cubic-bezier(0.65, 0, 0.35, 1);
 }
 .rotating-word {
   grid-area: 1 / 1;
@@ -3363,4 +3364,269 @@ html.cursor-down .cursor-ring {
     grid-template-columns: 1fr;
     padding: 14px 14px 16px;
   }
+}
+
+/* ───────── Corner knot (components/Knot) ─────────
+   A thin line frame whose corners tie into a knot. Quiet on purpose: the hero, the About cards, the CC and the footer. */
+.knot-frame {
+  --knot: 34px; /* corner size: multiples of 17px keep the lines sharp */
+  --knot-line: calc(var(--knot) / 17);
+  --knot-alpha: 0.5;
+  position: absolute;
+  inset: 24px;
+  opacity: var(--knot-alpha);
+  pointer-events: none;
+}
+.knot {
+  position: absolute;
+  width: var(--knot);
+  height: var(--knot);
+  overflow: visible;
+}
+.knot--tl { left: 0; top: 0; transform: scaleX(-1); }
+.knot--tr { right: 0; top: 0; }
+.knot--br { right: 0; bottom: 0; transform: scaleY(-1); }
+.knot--bl { left: 0; bottom: 0; transform: scale(-1); }
+.knot path {
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  opacity: 0;
+  transition: stroke-dashoffset 1.5s 0.55s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.01s 0.55s;
+}
+.knot-frame.in .knot path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.knot-edge {
+  position: absolute;
+  background: currentColor;
+  transition: transform 0.9s var(--ease);
+}
+.knot-edge--top,
+.knot-edge--bottom {
+  left: var(--knot);
+  right: var(--knot);
+  height: var(--knot-line);
+  transform: scaleX(0);
+}
+.knot-edge--left,
+.knot-edge--right {
+  top: var(--knot);
+  bottom: var(--knot);
+  width: var(--knot-line);
+  transform: scaleY(0);
+}
+.knot-edge--top { top: 0; }
+.knot-edge--bottom { bottom: 0; }
+.knot-edge--left { left: 0; }
+.knot-edge--right { right: 0; }
+.knot-frame.in .knot-edge {
+  transform: none;
+}
+/* A single corner: two arms that fade out */
+.knot-frame--tr .knot-edge--bottom,
+.knot-frame--tr .knot-edge--left,
+.knot-frame--bl .knot-edge--top,
+.knot-frame--bl .knot-edge--right {
+  display: none;
+}
+.knot-frame--tr .knot-edge--top {
+  left: 0;
+  transform-origin: right;
+  background: linear-gradient(to left, currentColor 30%, transparent);
+}
+.knot-frame--tr .knot-edge--right {
+  bottom: 0;
+  transform-origin: top;
+  background: linear-gradient(to bottom, currentColor 30%, transparent);
+}
+.knot-frame--bl .knot-edge--bottom {
+  right: 0;
+  transform-origin: left;
+  background: linear-gradient(to right, currentColor 30%, transparent);
+}
+.knot-frame--bl .knot-edge--left {
+  top: 0;
+  transform-origin: bottom;
+  background: linear-gradient(to top, currentColor 30%, transparent);
+}
+
+.knot-hero {
+  --knot-alpha: 0.3;
+  inset: 80px 24px 24px;
+  color: var(--blue);
+}
+.knot-section {
+  --knot: 51px;
+  width: min(34%, 460px);
+  height: min(52%, 420px);
+}
+.knot-section.knot-frame--tr { left: auto; bottom: auto; }
+.knot-section.knot-frame--bl { right: auto; top: auto; }
+.pillar {
+  position: relative;
+}
+.knot-pillar {
+  --knot-alpha: 0.45;
+  inset: 14px 14px auto auto;
+  width: 46%;
+  height: 62%;
+  transition: opacity 0.3s;
+}
+.pillar:hover .knot-pillar {
+  --knot-alpha: 1;
+}
+.footer {
+  position: relative;
+  padding-bottom: 72px;
+}
+.footer-inner {
+  position: relative;
+}
+@media (max-width: 900px) {
+  .knot-frame {
+    inset: 10px;
+  }
+  /* No room beside the logo on a phone: keep the bottom corners and let the sides fade out above them */
+  .knot-hero {
+    inset: 50% 10px 10px;
+    -webkit-mask: linear-gradient(transparent, #000 60%);
+    mask: linear-gradient(transparent, #000 60%);
+  }
+  .knot-hero .knot--tl,
+  .knot-hero .knot--tr,
+  .knot-hero .knot-edge--top {
+    display: none;
+  }
+  .knot-section {
+    --knot: 34px;
+  }
+  .knot-pillar {
+    inset: 14px 14px auto auto;
+  }
+  .hero .star-hero-a {
+    left: 56px;
+    bottom: 26px;
+    width: 44px;
+  }
+  .hero .star-hero-b {
+    right: 60px;
+    bottom: 34px;
+  }
+}
+
+/* ───────── Layout polish ───────── */
+/* Blue bands deepen toward the bottom. The footer starts late so the eye in its logo still matches the background. */
+.section--blue {
+  background: linear-gradient(var(--blue), #0000a4);
+}
+.footer {
+  background: linear-gradient(var(--blue) 60%, #0000a4);
+}
+
+.hero {
+  padding-bottom: 100px;
+}
+.scroll-hint {
+  bottom: 40px;
+}
+.hero-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+}
+
+/* Wide screens: the intro text sits beside the heading instead of leaving that half empty */
+@media (min-width: 1000px) {
+  .section:not(#about):not(#faq) .section-head:has(.lead) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 80px);
+    align-items: end;
+  }
+  .section:not(#about):not(#faq) .section-head .eyebrow {
+    grid-column: 1 / -1;
+  }
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(40px, 6vw, 96px);
+    align-items: start;
+  }
+  .faq-layout .section-head {
+    position: sticky;
+    top: 110px;
+    margin-bottom: 0;
+  }
+  .faq-layout .display {
+    font-size: clamp(2.5rem, 5vw, 4.2rem);
+  }
+}
+.section-head .lead a {
+  color: var(--blue);
+  font-weight: 800;
+  text-underline-offset: 4px;
+}
+
+/* A bigger tap area around the small carousel dots */
+.carousel-dot {
+  position: relative;
+}
+.carousel-dot::after {
+  content: "";
+  position: absolute;
+  inset: -16px -5px;
+}
+
+@media (max-width: 680px) {
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .stat {
+    align-content: start;
+  }
+  .stat-num {
+    font-size: 2.3rem;
+  }
+  .stat-label {
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+  }
+  /* All three tabs fit, so none is cut off at the edge */
+  .tab {
+    flex: 1 1 0;
+    padding: 14px 8px;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+}
+@media (max-width: 680px) {
+  /* The pack tab shows its own progress once it is open */
+  .tab-count {
+    display: none;
+  }
+  .hero-reg-btn {
+    width: min(100%, 300px);
+  }
+}
+.hero-tagline {
+  text-wrap: balance;
+}
+/* Clear space between the logo and the top line of the frame */
+@media (min-width: 901px) {
+  .hero {
+    padding-top: 112px;
+  }
+  .hero-logo {
+    max-height: 27svh;
+  }
+}
+/* The floating eyes on the "coming soon" cards must not let tablets scroll sideways */
+.section {
+  overflow-x: clip;
 }

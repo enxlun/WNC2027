@@ -1,9 +1,11 @@
 import { EVENT, NAV_LINKS } from "../data/event";
+import { KnotFrame } from "./Knot";
 import { Wordmark } from "./Logo";
 
 export function Footer() {
   return (
     <footer className="footer">
+      <KnotFrame className="knot-footer" />
       <div className="container footer-inner">
         <Wordmark className="footer-logo wordmark--inverse" />
         <div className="footer-cols">
