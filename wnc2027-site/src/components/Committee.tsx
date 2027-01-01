@@ -3,6 +3,7 @@ import { COMMITTEE, COMMITTEE_SIZE } from "../data/committee";
 import { EVENT } from "../data/event";
 import type { CommitteePoster } from "../types";
 import { Carousel, MysteryCard } from "./Carousel";
+import { KnotFrame } from "./Knot";
 import { Roll } from "./Roll";
 import { Reveal, SectionHead } from "./Reveal";
 
@@ -31,6 +32,8 @@ export function Committee() {
   if (EVENT.comingSoon.committee) {
     return (
       <section id="committee" className="section section--blue">
+        <KnotFrame corner="tr" className="knot-section" />
+        <KnotFrame corner="bl" className="knot-section" />
         <div className="container">
           <SectionHead
             eyebrow="CC · Conference committee"
@@ -57,6 +60,8 @@ export function Committee() {
 
   return (
     <section id="committee" className="section section--blue">
+      <KnotFrame corner="tr" className="knot-section" />
+      <KnotFrame corner="bl" className="knot-section" />
       <div className="container">
         <SectionHead
           eyebrow="CC · Meet the conference committee"

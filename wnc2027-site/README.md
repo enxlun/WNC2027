@@ -50,7 +50,7 @@ The original GIFs are kept untouched in `public/brand/` for social posts and reu
 ```
 src/
   brand/        traced logo geometry (generated)
-  components/   one file per section + Eye, Logo, Reveal
+  components/   one file per section + Eye, Logo, Knot (corner frame), Reveal
   data/         all editable content (typed)
   hooks/        gaze (eye tracking), countdown, scroll-spy, count-up, localStorage
   lib/          time helpers

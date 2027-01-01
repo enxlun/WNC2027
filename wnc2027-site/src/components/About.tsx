@@ -3,6 +3,7 @@ import { EVENT } from "../data/event";
 import { FACILITATORS } from "../data/facilitators";
 import { useCountUp } from "../hooks/useCountUp";
 import { useInView } from "../hooks/useInView";
+import { KnotFrame } from "./Knot";
 import { Reveal, SectionHead } from "./Reveal";
 import { Star } from "./Star";
 
@@ -55,6 +56,7 @@ export function About() {
         <div className="pillars">
           {PILLARS.map((p, i) => (
             <Reveal key={p.n} className="pillar" delay={i * 90}>
+              <KnotFrame corner="tr" className="knot-pillar" />
               <span className="pillar-n">{p.n}</span>
               <h3>{p.title}</h3>
               <p>{p.body}</p>

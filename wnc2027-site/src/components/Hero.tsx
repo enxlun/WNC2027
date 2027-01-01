@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { EARLY_OPEN, EARLY_SPOTS_LEFT, EVENT, OPEN_TIER, formatPrice } from "../data/event";
 import { useCountdown } from "../hooks/useCountdown";
+import { KnotFrame } from "./Knot";
 import { Wordmark } from "./Logo";
 import { RegisterButton } from "./Register";
 import { RotatingWords } from "./RotatingWords";
@@ -43,6 +44,7 @@ export function Hero({ intro }: { intro: boolean }) {
 
   return (
     <section id="home" className={`hero ${ready ? "is-ready" : ""}`}>
+      <KnotFrame className="knot-hero" ready={ready} />
       <Star className="star-hero-a" />
       <Star className="star-hero-b" />
       <div className="hero-stage">
@@ -63,28 +65,30 @@ export function Hero({ intro }: { intro: boolean }) {
           Four days to <RotatingWords words={ROTATE} />
         </p>
 
-        {/* The main call to action: straight to the registration form */}
-        <div className="hero-register">
-          <RegisterButton className="btn btn-solid btn-xl hero-reg-btn" label="Register now" />
-          {OFFER && (
-            <p className="hero-offer">
-              <span className="soon-dot" aria-hidden="true" />
-              {OFFER}
-            </p>
-          )}
-          {!SOON && (
-            <a className="hero-more" href="#register">
-              {EARLY_OPEN ? "Price, steps and early bird spots" : "Price and steps"}
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M8 3v10M4 9l4 4 4-4" />
-              </svg>
-            </a>
-          )}
-        </div>
-
         <div className="hero-chips">
           <span className="chip chip-solid">{EVENT.dateLabel}</span>
           <span className="chip">{EVENT.place}</span>
+        </div>
+
+        {/* The main call to action: straight to the registration form */}
+        <div className="hero-register">
+          <RegisterButton className="btn btn-solid btn-xl hero-reg-btn" label="Register now" />
+          <div className="hero-terms">
+            {OFFER && (
+              <p className="hero-offer">
+                <span className="soon-dot" aria-hidden="true" />
+                {OFFER}
+              </p>
+            )}
+            {!SOON && (
+              <a className="hero-more" href="#register">
+                {EARLY_OPEN ? "Price, steps and early bird spots" : "Price and steps"}
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M8 3v10M4 9l4 4 4-4" />
+                </svg>
+              </a>
+            )}
+          </div>
         </div>
 
         {cd.phase === "before" ? (
