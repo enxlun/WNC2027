@@ -55,7 +55,7 @@ export function Venue({ roomId, onRoomChange }: { roomId: string; onRoomChange: 
 
   return (
     <section id="venue" className="section section--tint">
-      <div className="container">
+      <div className={`container ${soon ? "venue-soon" : ""}`}>
         <SectionHead
           eyebrow="Venue"
           title={
@@ -73,26 +73,10 @@ export function Venue({ roomId, onRoomChange }: { roomId: string; onRoomChange: 
         />
 
         {soon ? (
-          <div className="venue-grid venue-grid--soon">
-            <Reveal className="venue-card">
-              <p className="eyebrow eyebrow--blue">The venue</p>
-              <h3 className="venue-name">{VENUE.name}</h3>
-              <p className="venue-area">{VENUE.area}</p>
-              <p className="venue-address">{VENUE.address}</p>
-              <p className="eyebrow eyebrow--blue">Getting there</p>
-              <ul className="chips ways">
-                {VENUE.getting.map((g) => (
-                  <li key={g.title} className="chip">
-                    {g.title}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <ComingSoon
-              title="Venue coming soon."
-              body={`We will share the venue, the address, a map and the floor plan here and on @${EVENT.instagram} once everything is confirmed.`}
-            />
-          </div>
+          <ComingSoon
+            title="Venue coming soon."
+            body={`We will share the venue, the address, a map and the floor plan here and on @${EVENT.instagram} once everything is confirmed.`}
+          />
         ) : (
         <div className="venue-grid">
           <Reveal className="venue-card">
