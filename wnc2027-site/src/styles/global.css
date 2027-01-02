@@ -348,7 +348,7 @@ code {
   stroke-width: 3px;
   vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
-  animation: outline-fade 0.7s 1.7s both;
+  animation: outline-fade 0.5s 1s both;
 }
 @keyframes outline-fade {
   from { stroke-opacity: 1; }
@@ -379,14 +379,14 @@ code {
 
 /* Intro: giant pupil → eye → W → WNC. 2027 */
 .is-anim .wm-eye {
-  animation: eye-zoom 2.1s both;
+  animation: eye-zoom 1.25s both;
 }
 .is-anim .wm-w {
-  animation: w-in 0.8s 1.55s var(--ease) both;
+  animation: w-in 0.6s 0.9s var(--ease) both;
 }
 .is-anim .wm-part:not(.wm-w) {
   animation: glyph-in 0.8s var(--ease) both;
-  animation-delay: calc(2.15s + var(--i) * 70ms);
+  animation-delay: calc(1.2s + var(--i) * 40ms);
 }
 /* Dive out of a giant pupil at screen centre, blink, then slide into the W */
 @keyframes eye-zoom {
@@ -430,7 +430,7 @@ code {
   opacity: 1;
 }
 .intro-on .nav {
-  animation: fade-in 0.6s 3s both;
+  animation: fade-in 0.5s 1.3s both;
 }
 .nav.is-scrolled,
 .nav.is-open {
@@ -3833,4 +3833,75 @@ html.cursor-down .cursor-ring {
   line-height: 1;
   font-size: clamp(1.9rem, 4.6vw, 3.7rem);
   text-wrap: balance;
+}
+
+/* ───────── Register comes first ─────────
+   The button is the biggest, darkest thing under the logo; everything around it is smaller and quieter. */
+.hero .hero-reg-btn {
+  padding: 1.1em 2.6em;
+  font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+  font-weight: 900;
+  box-shadow: 0 22px 48px -14px rgba(0, 0, 208, 0.85);
+}
+.hero .hero-reg-btn svg {
+  width: 20px;
+  height: 20px;
+}
+.hero .hero-register {
+  margin-block: 10px 14px;
+}
+.hero .hero-rotate {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+.hero .hero-tagline {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+.hero .cd-num {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+}
+.hero .countdown {
+  grid-template-columns: repeat(4, minmax(0, 76px));
+  gap: 10px;
+}
+.hero .cd-tile {
+  border-width: 1.5px;
+  border-color: var(--line);
+}
+@media (min-width: 901px) {
+  .star-hero-a {
+    width: clamp(80px, 8vw, 120px);
+  }
+}
+@media (max-width: 680px) {
+  .hero .hero-reg-btn {
+    width: 100%;
+    max-width: 340px;
+    padding-inline: 1em;
+  }
+}
+/* Only the button is solid blue under the logo, and it is the first thing to pop in */
+.hero .chip-solid {
+  background: transparent;
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.hero.is-ready .hero-reg-btn {
+  animation-delay: 0s;
+}
+.hero.is-ready .hero-body {
+  transition-duration: 0.35s;
+}
+@media (min-width: 901px) {
+  .hero-logo {
+    max-height: 23svh;
+  }
+}
+@media (max-width: 680px) {
+  .hero-stage {
+    width: 76vw;
+  }
+  .hero-kicker {
+    font-size: 0.7rem;
+    letter-spacing: 0.13em;
+  }
 }

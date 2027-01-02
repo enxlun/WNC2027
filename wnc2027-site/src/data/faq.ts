@@ -8,7 +8,7 @@ const FEE = !OPEN_TIER
   ? "The fees are to be announced."
   : EARLY_OPEN
     ? `The early bird fee is ${formatPrice(OPEN_TIER.price)}, until ${EVENT.earlyBirdEnds}. Regular and late bird prices will be revealed later, so register early.`
-    : `The early bird is sold out. The ${OPEN_TIER.label.toLowerCase()} fee is ${formatPrice(OPEN_TIER.price)} per delegate.${LATE_HIDDEN ? " The late bird price will be revealed later." : ""}`;
+    : `The ${OPEN_TIER.label.toLowerCase()} fee is ${formatPrice(OPEN_TIER.price)} per delegate.${LATE_HIDDEN ? " The late bird price will be revealed later." : ""}`;
 
 /** Sample FAQ. Fill in real answers once policies and fees are confirmed. */
 export const FAQ: FaqItem[] = [

@@ -10,11 +10,11 @@ import { Star } from "./Star";
 const ROTATE = ["learn", "connect", "decide", "celebrate"] as const;
 const SOON = EVENT.comingSoon.registration;
 
-/** The price on sale, under the hero button: "Regular 409'999₮ · early bird sold out" */
+/** The price on sale, under the hero button: "Regular price 409'999₮" */
 const OFFER =
   !SOON && OPEN_TIER
     ? !EARLY_OPEN
-      ? `${OPEN_TIER.label} ${formatPrice(OPEN_TIER.price)} · early bird sold out`
+      ? `${OPEN_TIER.label} price ${formatPrice(OPEN_TIER.price)}`
       : EARLY_SPOTS_LEFT > 0
         ? `${OPEN_TIER.label} ${formatPrice(OPEN_TIER.price)} · ${EARLY_SPOTS_LEFT} of ${EVENT.earlyBirdSpots.total} spots left · ends ${EVENT.earlyBirdEnds}`
         : `${OPEN_TIER.label} sold out · regular price coming soon`
@@ -38,7 +38,7 @@ export function Hero({ intro }: { intro: boolean }) {
 
   useEffect(() => {
     if (!intro) return;
-    const id = window.setTimeout(() => setReady(true), 3000);
+    const id = window.setTimeout(() => setReady(true), 1300);
     return () => window.clearTimeout(id);
   }, [intro]);
 
@@ -60,17 +60,12 @@ export function Hero({ intro }: { intro: boolean }) {
           <span className="dot" aria-hidden="true" />
           <span>{EVENT.org}</span>
         </p>
-        <p className="hero-tagline">{EVENT.tagline}</p>
-        <p className="hero-rotate">
-          Four days to <RotatingWords words={ROTATE} />
-        </p>
-
         <div className="hero-chips">
           <span className="chip chip-solid">{EVENT.dateLabel}</span>
           <span className="chip">{EVENT.place}</span>
         </div>
 
-        {/* The main call to action: straight to the registration form */}
+        {/* The main call to action, right under the logo and date: straight to the registration form */}
         <div className="hero-register">
           <RegisterButton className="btn btn-solid btn-xl hero-reg-btn" label="Register now" />
           <div className="hero-terms">
@@ -90,6 +85,11 @@ export function Hero({ intro }: { intro: boolean }) {
             )}
           </div>
         </div>
+
+        <p className="hero-tagline">{EVENT.tagline}</p>
+        <p className="hero-rotate">
+          Four days to <RotatingWords words={ROTATE} />
+        </p>
 
         {cd.phase === "before" ? (
           <div className="countdown" role="timer" aria-label="Time until WNC 2027 begins">

@@ -113,7 +113,7 @@ export function Ticket({ delay = 250 }: { delay?: number }) {
               <span className="tkt-cur">₮</span>
             </span>
           </p>
-          <p className="tkt-per">per delegate · {EARLY_OPEN ? "the best price WNC 2027 will have" : "early bird is sold out"}</p>
+          <p className="tkt-per">per delegate{EARLY_OPEN && " · the best price WNC 2027 will have"}</p>
 
           {EARLY_OPEN && (
             <div className={`tkt-stock ${LEFT > 0 && LEFT <= 2 ? "is-low" : ""}`}>
@@ -186,7 +186,7 @@ function LockIcon() {
 
 function tierNote(t: (typeof EVENT.pricing)[number]): string {
   const early = t.id === "early";
-  if (early && SOLD_OUT) return "Sold out";
+  if (t.open && early && SOLD_OUT) return "Sold out";
   if (t.open) return early ? `${LEFT} of ${SPOTS} spots left` : FORM ? "On sale now" : "Now open";
   return t.price === null ? "Revealed later" : "Closed";
 }
