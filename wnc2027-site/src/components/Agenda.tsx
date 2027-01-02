@@ -6,8 +6,9 @@ import { ROOMS } from "../data/venue";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { formatDuration, minutesBetween, sessionWindow } from "../lib/time";
 import type { Session, SessionKind } from "../types";
-import { ComingSoon } from "./ComingSoon";
+import { KnotFrame } from "./Knot";
 import { Reveal, SectionHead } from "./Reveal";
+import { Roll } from "./Roll";
 
 const KINDS = Object.keys(KIND_META) as SessionKind[];
 const roomName = (id: string) => ROOMS.find((r) => r.id === id)?.name ?? id;
@@ -22,7 +23,7 @@ export function Agenda(props: AgendaProps) {
   return EVENT.comingSoon.agenda ? <AgendaSoon /> : <AgendaFull {...props} />;
 }
 
-/** Shown while EVENT.comingSoon.agenda is true: the four dates, and a "coming soon" card. */
+/** Shown while EVENT.comingSoon.agenda is true: the four dates, and a "coming soon" note. */
 function AgendaSoon() {
   return (
     <section id="agenda" className="section">
@@ -38,24 +39,28 @@ function AgendaSoon() {
           }
           lead={`Four days and ${EVENT.expectedSessions}+ sessions, ${EVENT.dateLabel}. The full programme is being finalised and will be released here soon.`}
         />
-        <div className="agenda-soon">
-          <Reveal className="agenda-soon-days">
-            <p className="eyebrow eyebrow--blue">Save the dates</p>
-            <ol>
-              {DAYS.map((d) => (
-                <li key={d.id}>
-                  <span className="agenda-soon-n">Day {d.id}</span>
-                  <strong>{d.label}</strong>
-                  <span className="agenda-soon-tba">Sessions TBA</span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-          <ComingSoon
-            title="Agenda coming soon."
-            body={`Sessions, times and rooms will be released here and on @${EVENT.instagram} once the programme is confirmed.`}
-          />
-        </div>
+        <ol className="dates">
+          {DAYS.map((d, i) => (
+            <Reveal as="li" key={d.id} delay={i * 80}>
+              <KnotFrame corner="tr" className="knot-date" />
+              <span className="date-day">Day {d.id}</span>
+              <strong className="date-n">{Number(d.date.slice(-2))}</strong>
+              <span className="date-label">{new Date(d.date).toLocaleDateString("en", { weekday: "long", timeZone: "UTC" })}</span>
+            </Reveal>
+          ))}
+        </ol>
+        <Reveal className="dates-note">
+          <p>
+            <span className="soon-pill">
+              <span className="soon-dot" aria-hidden="true" />
+              Coming soon
+            </span>
+            Sessions, times and rooms will be released here and on @{EVENT.instagram}.
+          </p>
+          <a className="btn btn-solid" href={EVENT.instagramUrl} target="_blank" rel="noreferrer">
+            <Roll>Follow @{EVENT.instagram}</Roll>
+          </a>
+        </Reveal>
       </div>
     </section>
   );

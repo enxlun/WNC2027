@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type PointerEvent } from "reac
 import { EARLY_OPEN, EVENT, OPEN_TIER, formatAmount, formatPrice } from "../data/event";
 import { useCountUp } from "../hooks/useCountUp";
 import { useInView } from "../hooks/useInView";
+import { KnotFrame } from "./Knot";
 import { EyeAvatar } from "./Logo";
 import { Reveal } from "./Reveal";
 import { Roll } from "./Roll";
@@ -224,58 +225,64 @@ export function Register() {
   const ticket = !SOON && !!OPEN_TIER;
   return (
     <section id="register" className="section section--ink">
-      <Star className="star-register" />
-      <div className="container">
-        <Reveal className="register">
-          <div className="register-main">
-            <p className="eyebrow">Register{SOON ? " · Coming soon" : OPEN_TIER ? ` · ${OPEN_TIER.label} ${EARLY_OPEN ? "open" : "price now open"}` : ""}</p>
-            <h2 className="display">
-              See you in
-              <br />
+      <KnotFrame corner="tr" className="knot-section" />
+      <KnotFrame corner="bl" className="knot-section" />
+      <div className="container register">
+        <Reveal className="section-head">
+          <p className="eyebrow">Register{SOON ? " · Coming soon" : OPEN_TIER ? ` · ${OPEN_TIER.label} ${EARLY_OPEN ? "open" : "price now open"}` : ""}</p>
+          <h2 className="display">
+            See you in
+            <br />
+            <span className="register-title-end">
               {EVENT.place}.
-            </h2>
-            <p className="lead">
-              {EVENT.dateLabel} · {EVENT.org}
-            </p>
+              <Star className="star-register" />
+            </span>
+          </h2>
+          <p className="lead">
+            {EVENT.dateLabel}, with {EVENT.org}. Register, confirm, and we will see you there.
+          </p>
+        </Reveal>
 
-            <Ticket />
-            <TierTrack />
+        {/* One ticket fills the row; a second child sits beside it on wide screens and below it on small ones. */}
+        <Reveal className="passes">
+          <Ticket />
+          {!ticket && <RegisterButton />}
+        </Reveal>
 
-            <div className="hero-cta">
-              {!ticket && <RegisterButton />}
-              <a className="btn btn-outline-light btn-lg" href={EVENT.instagramUrl} target="_blank" rel="noreferrer" data-cursor-magnetic>
-                <Roll>{SOON ? `Get notified on @${EVENT.instagram}` : `Follow @${EVENT.instagram}`}</Roll>
-              </a>
+        <Reveal className="price-panel">
+          <TierTrack />
+        </Reveal>
+
+        <ol className="steps">
+          {STEPS.map((s, i) => (
+            <Reveal as="li" key={s.n} delay={i * 90}>
+              <span className="step-n">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </Reveal>
+          ))}
+        </ol>
+
+        <Reveal className="register-foot">
+          <dl className="register-facts">
+            <div>
+              <dt>{SOON ? "Opens" : EARLY_OPEN ? "Early bird ends" : "Deadline"}</dt>
+              <dd>{SOON ? "Coming soon" : EARLY_OPEN ? EVENT.earlyBirdEnds : EVENT.registrationDeadline}</dd>
             </div>
-            <dl className="register-facts">
+            {!ticket && (
               <div>
-                <dt>{SOON ? "Opens" : EARLY_OPEN ? "Early bird ends" : "Deadline"}</dt>
-                <dd>{SOON ? "Coming soon" : EARLY_OPEN ? EVENT.earlyBirdEnds : EVENT.registrationDeadline}</dd>
+                <dt>Delegate fee</dt>
+                <dd>{PRICE ? `From ${PRICE}` : "To be announced"}</dd>
               </div>
-              {!ticket && (
-                <div>
-                  <dt>Delegate fee</dt>
-                  <dd>{PRICE ? `From ${PRICE}` : "To be announced"}</dd>
-                </div>
-              )}
-              <div>
-                <dt>Questions</dt>
-                <dd>DM @{EVENT.instagram}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <ol className="steps">
-            {STEPS.map((s) => (
-              <li key={s.n}>
-                <span className="step-n">{s.n}</span>
-                <div>
-                  <h3>{s.title}</h3>
-                  <p>{s.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
+            )}
+            <div>
+              <dt>Questions</dt>
+              <dd>DM @{EVENT.instagram}</dd>
+            </div>
+          </dl>
+          <a className="btn btn-outline-light btn-lg" href={EVENT.instagramUrl} target="_blank" rel="noreferrer" data-cursor-magnetic>
+            <Roll>{SOON ? `Get notified on @${EVENT.instagram}` : `Follow @${EVENT.instagram}`}</Roll>
+          </a>
         </Reveal>
       </div>
     </section>
