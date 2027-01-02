@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type PointerEvent } from "reac
 import { EARLY_OPEN, EVENT, OPEN_TIER, formatAmount, formatPrice } from "../data/event";
 import { useCountUp } from "../hooks/useCountUp";
 import { useInView } from "../hooks/useInView";
+import { DayPass } from "./DayPass";
 import { KnotFrame } from "./Knot";
 import { EyeAvatar } from "./Logo";
 import { Reveal } from "./Reveal";
@@ -246,6 +247,7 @@ export function Register() {
         {/* One ticket fills the row; a second child sits beside it on wide screens and below it on small ones. */}
         <Reveal className="passes">
           <Ticket />
+          {!SOON && <DayPass />}
           {!ticket && <RegisterButton />}
         </Reveal>
 

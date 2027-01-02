@@ -1,0 +1,54 @@
+/* Day pass: the small ticket beside (or under) the delegate ticket */
+.daypass {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  height: 100%;
+  padding: 26px 30px 30px;
+  border: 1.5px dashed rgba(255, 255, 255, 0.32);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+}
+.daypass p {
+  margin: 0;
+}
+.daypass-label {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.daypass .daypass-price,
+.daypass .daypass-tba {
+  margin-top: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+.daypass-price {
+  font-size: clamp(2.2rem, 3.4vw, 2.9rem);
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.daypass-tba {
+  font-size: 1.2rem;
+}
+.daypass .daypass-note {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+.daypass-btn {
+  align-self: flex-start;
+}
+@media (max-width: 560px) {
+  .daypass {
+    padding: 22px 20px;
+  }
+  .daypass-btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

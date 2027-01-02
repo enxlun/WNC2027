@@ -46,6 +46,17 @@ export const EVENT = {
   ],
 
   /**
+   * Day pass: a second ticket with its own form, shown under the delegate ticket.
+   * `price: null` shows "Price to be announced"; `days: null` hides the line about which day it covers.
+   */
+  dayPass: {
+    label: "Day pass",
+    price: 169999 as number | null,
+    days: "16 or 17 January" as string | null,
+    formUrl: "https://docs.google.com/forms/d/e/1FAIpQLScAlt2Utw1fTMxgkboxvreucvdkXtOW_6OZmYPtbWemtqufsA/viewform",
+  },
+
+  /**
    * Sections that are not announced yet. Each one shows a "coming soon" panel instead of its content.
    * Flip a flag to false once the details are confirmed in the matching file in src/data.
    */
