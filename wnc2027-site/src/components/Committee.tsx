@@ -76,6 +76,9 @@ export function Committee() {
             ))}
           </Carousel>
         </Reveal>
+        <Reveal className="slogan" delay={80}>
+          <p>{EVENT.slogan}.</p>
+        </Reveal>
       </div>
     </section>
   );

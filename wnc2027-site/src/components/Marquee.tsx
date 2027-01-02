@@ -1,7 +1,7 @@
 import { EVENT } from "../data/event";
 import { Star } from "./Star";
 
-const WORDS = ["Winter National Conference", EVENT.org, EVENT.dateLabel, EVENT.place, `@${EVENT.instagram}`];
+const WORDS = ["Winter National Conference", EVENT.org, EVENT.slogan, EVENT.dateLabel, EVENT.place, `@${EVENT.instagram}`];
 
 export function Marquee() {
   const row = (
