@@ -3820,3 +3820,17 @@ html.cursor-down .cursor-ring {
     height: auto;
   }
 }
+
+/* The slogan, closing the committee section */
+.slogan {
+  margin-top: clamp(48px, 6vw, 88px);
+  text-align: center;
+}
+.slogan p {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-size: clamp(1.9rem, 4.6vw, 3.7rem);
+  text-wrap: balance;
+}

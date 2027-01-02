@@ -8,6 +8,8 @@ export const EVENT = {
   /** Where it happens. The exact venue is announced later (see `comingSoon.venue`). */
   place: "Mongolia",
   tagline: "Eyes open. Mongolia's young leaders, one winter, one room.",
+  /** Shown large under the conference committee and in the moving strip below the hero. */
+  slogan: "We show up because we care",
 
   /** Mongolia (Ulaanbaatar) is UTC+8 all year. Drives the countdown. */
   startISO: "2027-01-14T09:00:00+08:00",
